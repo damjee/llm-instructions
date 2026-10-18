@@ -7,90 +7,69 @@ description: Design and review tests as specifications of intended public API be
 
 ## Philosophy
 
-Tests, not existing implementation, define a module's intended behavior. Treat tests as executable specifications of the public API. Establish specifications from requirements, never infer them from existing code.
+Treat tests as executable specifications of intended public API behavior. Derive specifications from requirements, never existing implementation.
 
 ## Definition
 
-A **public operation** is a single callable entry point exposed by a module's intended public API, such as a constructor, method, function, RPC endpoint, or equivalent interface operation.
-
-Each exposed entry point is a distinct operation. Chaining or grouping calls does not combine them into a single operation.
+A **public operation** is one exposed callable entry point: constructor, method, function, RPC endpoint, or equivalent. Chaining or grouping calls never merges operations.
 
 ## Review Procedure
 
 ### 1. Establish the intended specification
 
-Identify the module's requirements, intended public operations, and expected behaviors without using existing implementation to define the contract. Surface missing requirements before proceeding, do not infer.
+Identify requirements, intended public operations, and expected behaviors. Surface missing requirements before proceeding; do not infer from existing implementation.
 
 ### 2. Extract the names-only view
 
-Extract test function names in their **original source order**, preserving enclosing test groups where relevant. Do not sort them. Pass only the names and grouping information, not test bodies or implementation code.
+Extract test function names in their **original source order**, preserving relevant enclosing groups. Never sort. Pass only names and groups, not test bodies or implementation.
 
 ### 3. Independently validate layout and specifications
 
-When the harness supports a fresh-context subagent, provide it **only**:
+Use a fresh-context subagent when supported. Provide **only**:
 
-- The intended module requirements and public API specification.
-- The ordered test names and their grouping.
-- The layout and behavioral specification criteria from this skill.
+- Intended requirements and public API specification.
+- Ordered test names and groups.
+- This skill's layout and behavioral specification criteria.
 
-If independent delegation or context isolation is unavailable, perform a names-only review and disclose that it was not an independent subagent review.
-
-The reviewer must validate:
+Validate:
 
 **Module layout**
 
-Group tests by public operation, keeping each operation's tests contiguous. Validate this order within each group:
+Keep each public operation's tests contiguous, ordered:
 
-1. **Successful happy paths:** Verify each distinct successful behavior.
-2. **Failure paths:** Verify specified unsuccessful outcomes that do not constitute errors.
-3. **Boundary paths:** Verify input limits, invalid inputs, and expected errors. Assert error types, variants, and meaningful structured fields rather than message text, unless wording is part of the public contract.
+1. **Happy paths:** Each distinct successful behavior.
+2. **Failure paths:** Specified unsuccessful, non-error outcomes.
+3. **Boundary paths:** Input limits, invalid inputs, expected errors. Assert error types, variants, and meaningful structured fields, not messages unless wording is contractual.
 
-Multiple happy paths are appropriate when they specify distinct behaviors. Omit inapplicable categories rather than inventing tests. Flag tests that are misplaced, interleaved across operations, or out of order.
-
-Expected layout (illustrative, not required naming syntax):
-
-```text
-operation A
-  successful behavior A
-  successful behavior B
-  failure behavior A
-  boundary behavior A
-  boundary behavior B
-
-operation B
-  successful behavior A
-  failure behavior A
-  boundary behavior A
-```
+Omit inapplicable categories; never invent tests to fill them. Flag misplaced, interleaved, or misordered tests.
 
 **Specification coverage**
 
-Specify each public operation independently through concrete inputs and expected outcomes. Test every distinct expected behavior, including how meaningful input variations affect the result.
+Specify each operation independently with concrete inputs and expected outcomes, covering every distinct behavior and meaningful input variation.
 
-- Every intended public operation has a recognizable test group.
-- Distinct intended successful behaviors, failure conditions, and boundaries are represented.
-- Missing, redundant, ambiguous, or unrelated specifications are identified.
+- Every intended operation has a recognizable group.
+- Distinct successes, failures, and boundaries are represented.
+- Flag missing, redundant, ambiguous, or unrelated specifications.
 
 **Test names**
 
-- Name the public operation and the distinct intended behavior concisely.
-- Include only enough detail to distinguish one contract from another.
-- Put concrete argument values, full expected outputs, and fixture details in test bodies rather than forcing them into names.
-- Reject names too vague to identify a behavior, but do not require complete input/output specifications in names.
+- Concisely identify the public operation and distinct intended behavior.
+- Include only enough detail to distinguish contracts; keep concrete arguments, full outputs, and fixture details in bodies.
+- Reject vague names without requiring exhaustive input/output specifications.
 
-This pass assesses what the **names claim to specify**. It cannot prove concrete argument coverage, expected values, or assertion correctness.
+Names establish **specification claims**, not concrete argument coverage, expected values, or assertion correctness.
 
-Report layout violations and specification gaps before examining test bodies. Treat this as a review gate: do not claim the specification passes while unresolved violations remain.
+**Gate:** Report layout violations and specification gaps. Do not inspect bodies or declare a pass until resolved.
 
 ### 4. Validate test bodies
 
-After the names-only review passes, inspect the test bodies against the intended requirements and named behaviors:
+After the names-only review passes, check bodies against requirements and named behaviors:
 
-- Verify that each test actually exercises its named public operation and observable contract.
+- Verify tests exercise the named public operation and observable contract.
 - Check concrete inputs and independently defined expected outputs or effects.
-- Vary meaningful arguments and test their expected differences or intended invariance; include relevant argument interactions.
-- Check failure and boundary conditions, including error types, variants, and structured fields.
-- Identify weak assertions, tests of implementation details, and unnecessary duplication.
-- Check whether plausible defects (such as ignored arguments or incorrect boundaries) would cause a test to fail.
+- Vary meaningful arguments; verify expected differences, invariance, and relevant interactions.
+- Check failures and boundaries, including error types, variants, and structured fields.
+- Flag weak assertions, implementation-detail tests, and unnecessary duplication.
+- Verify plausible defects (ignored arguments, incorrect boundaries) would fail tests.
 
-Distinguish gaps visible from names alone from defects demonstrated only after reading test bodies. Do not modify code during a review.
+Distinguish names-only gaps from body-proven defects. **Do not modify code during review.**
