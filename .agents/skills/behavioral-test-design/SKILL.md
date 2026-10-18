@@ -31,9 +31,11 @@ Use a fresh-context subagent when supported. Provide **only**:
 - Ordered test names and groups.
 - This skill's layout and behavioral specification criteria.
 
-Validate:
+#### Subagent Validation
 
-**Module layout**
+**Gate:** Report layout violations and specification gaps. Do not inspect bodies or declare a pass until resolved.
+
+##### Module layout
 
 Keep each public operation's tests contiguous, ordered:
 
@@ -43,7 +45,7 @@ Keep each public operation's tests contiguous, ordered:
 
 Omit inapplicable categories; never invent tests to fill them. Flag misplaced, interleaved, or misordered tests.
 
-**Specification coverage**
+##### Specification coverage
 
 Specify each operation independently with concrete inputs and expected outcomes, covering every distinct behavior and meaningful input variation.
 
@@ -51,15 +53,13 @@ Specify each operation independently with concrete inputs and expected outcomes,
 - Distinct successes, failures, and boundaries are represented.
 - Flag missing, redundant, ambiguous, or unrelated specifications.
 
-**Test names**
+##### Test names
 
 - Concisely identify the public operation and distinct intended behavior.
 - Include only enough detail to distinguish contracts; keep concrete arguments, full outputs, and fixture details in bodies.
 - Reject vague names without requiring exhaustive input/output specifications.
 
 Names establish **specification claims**, not concrete argument coverage, expected values, or assertion correctness.
-
-**Gate:** Report layout violations and specification gaps. Do not inspect bodies or declare a pass until resolved.
 
 ### 4. Validate test bodies
 
