@@ -56,7 +56,7 @@ Use the project's domain glossary for names and interface vocabulary; respect ap
 
 ### Naming
 
-- Name the system under test clearly; prefer **sut** when local conventions exist.
+- Name the system under test clearly; prefer **sut**.
 - Test behavior, not implementation.
 - Variables: what they ARE, not what they DO; intent, not implementation.
 - Behavior: verbs; data: nouns; booleans: predicates; collections: plurals.
