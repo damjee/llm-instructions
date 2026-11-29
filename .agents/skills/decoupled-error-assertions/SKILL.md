@@ -9,13 +9,37 @@ description: Design and review assertions of error conditions without coupling t
 
 A hallmark of clean code is explicitly signaling errors rather than silently returning null, zero, or other proxy failure values. Tests that assert error conditions should do so without introducing coupling to error structure, payload, wording, or validation order unless explicitly required by the specification.
 
-## Procedure
+## Coupling check
 
-1. **Write the failure contract.** From the specification, identify the operation, the condition that makes it fail, and the explicit failure signal the caller should receive. For each proposed check of error structure, payload, wording, or validation order, point to the requirement that explicitly promises that detail. The current implementation and existing tests are not evidence of a requirement. If the specification is silent on a detail, leave it out of the assertion and flag the gap if a decision is needed.
-2. **Isolate the failure condition.** Start with a valid scenario and change one condition. Keep the other inputs and prerequisites valid so a different failure cannot satisfy the test. Combine conditions when the specification explicitly defines their interaction, such as which error takes priority or whether multiple errors are reported.
-3. **Assert the signal, then the specified details.** Exercise the operation through its public interface. Check that it reports failure through the expected channel, rather than succeeding, returning a silent proxy value, or failing incidentally. Check only the error details identified in step 1, at the boundary where they're promised. A specified code or field does not make the whole error object or message part of the contract.
-4. **Check both directions.** Name a contract violation the test would catch and a change outside the contract it would allow. For example, a test should fail if bad input is accepted or if a specified error code changes, but pass when the wording or validation sequence changes without violating the specification.
+When you identify a test that asserts an error condition, check what must stay the same for the assertion to pass. For each dependency on error structure, payload, wording, or validation order, point to the explicit requirement that guarantees it. Existing code and tests do not establish that requirement. If you can't point to one, assert the public failure signal without that detail. Keep the case otherwise valid so a different failure cannot make the assertion pass.
 
-## Example
+## Examples
 
-A specification says a request with an amount above the allowed limit must report failure. Start with a valid request, set only the amount above the limit, and assert the explicit failure signal. If the specification also promises that the error includes the allowed maximum, assert that value from the specification. The test still passes if the message is rephrased. A request with both an invalid amount and a missing name tests which error takes priority only if the specification defines that priority.
+Pseudocode below uses `isFailure` to check the operation's explicit failure signal, not an empty value or an unrelated crash.
+
+```text
+# The specification requires rejection, not a particular error object.
+result = submit(validRequest with amount above limit)
+coupled:   assert result.error == { type: "RangeError", max: 100, message: "Too high" }
+decoupled: assert isFailure(result)
+
+# The specification promises a stable code, not the text of the diagnostic.
+result = submit(validRequest with amount above limit)
+coupled:   assert result.error.message contains "Too high"
+decoupled: assert isFailure(result)
+           assert result.error.code == "LIMIT_EXCEEDED"
+
+# Both invalid inputs must be rejected; the specification sets no priority.
+coupled:   assert submit(request with invalid amount and missing name)
+               reports the amount error first
+decoupled: one test asserts failure with only the amount invalid
+           another test asserts failure with only the name missing
+```
+
+## Code smells
+
+- Full error-object equality or snapshots when the test only promises rejection.
+- Matching a concrete exception type, variant, or payload field that the specification doesn't guarantee.
+- Exact strings, substrings, or regexes that lock in wording, punctuation, or formatting.
+- Multiple invalid inputs with an assertion about which error wins or the order errors appear.
+- Spies or mocks that assert the order internal validators run instead of the public failure outcome.
