@@ -26,22 +26,55 @@ Evaluate each error assertion against the explicit specification:
 
 Prefer the simplest assertion type in the following hierarchy. Increase specificity only when explicitly required:
 
-**Occurrence → Classification → Generic Details → Specific Details**
+**Occurrence → Classification → Abstract Details → Concrete Details**
 
 1. **Occurrence** — Assert that an error occurred using type or object validation, without checking its classification or details.
 2. **Classification** — Assert that the error belongs to a specific error type, class, or category without checking its details.
-3. **Generic Details** — Assert the presence or type of an error detail without checking its specific value. Prefer a helper module and named constants when validating messages.
-4. **Specific Details** — Assert specific values within an error message or payload.
+3. **Abstract Details** — Assert the presence or type of required error details, or validate their values indirectly through named constants defined in a helper module.
+4. **Concrete Details** — Assert required error detail values directly.
 
 ## Examples
 
 In the following pseudocode, `isFailure(result)` checks the operation's explicit failure signal. Keep test inputs and execution unchanged.
 
-| Specification | Coupled assertion | Decoupled assertion |
-| --- | --- | --- |
-| Reject a value that is both invalid and out of range; no validation priority specified. | `assert result.error is RangeError` | `assert isFailure(result)` |
-| Provide an error message of type string. | `assert result.error.message == "Too high"` | `assert isString(result.error.message)` |
-| Report the specified error code. | `assert result.error == { code: LIMIT_EXCEEDED, message: "Too high" }` | `assert result.error.code == LIMIT_EXCEEDED` |
+### Occurrence
+
+Specification: Reject an out-of-range value.
+
+```text
+Coupled:
+    assert isType(result.error, RangeError)
+
+Decoupled:
+    assert isFailure(result)
+```
+
+### Classification
+
+Specification: Unauthorized access must return an AuthorizationError.
+
+```text
+Coupled:
+    assert isType(result.error, AuthorizationError)
+    assert result.error.message == "Access denied"
+
+Decoupled:
+    assert isType(result.error, AuthorizationError)
+```
+
+### Abstract Details
+
+Specification: Return the prescribed invalid-input error message. Define the expected message as `ErrorMessages.INVALID_INPUT` in a helper module.
+
+```text
+Coupled:
+    assert isFailure(result)
+    assert result.error.message == "Invalid input"
+
+Decoupled:
+    assert isFailure(result)
+    assert result.error.message == ErrorMessages.INVALID_INPUT
+```
 
 ## Code Smells
 
