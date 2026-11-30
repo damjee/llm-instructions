@@ -42,9 +42,3 @@ In the following pseudocode, `isFailure(result)` checks the operation's explicit
 | Reject an out-of-range value. | `assert isType(result.error, RangeError)` | `assert isFailure(result)` |
 | Unauthorized access must return an AuthorizationError. | `assert isType(result.error, AuthorizationError)`<br>`assert result.error.message == "Access denied"` | `assert isType(result.error, AuthorizationError)` |
 | An upload exceeding the size limit must return an error with the standard file-too-large message for the user. | `assert isFailure(result)`<br>`assert result.error.message == "File is too large"` | `assert isFailure(result)`<br>`assert result.error.message == ErrorMessages.FILE_TOO_LARGE` |
-
-## Code Smells
-
-- Full error-object comparisons or snapshots.
-- Literal, substring, or regex matching of diagnostic messages.
-- Assertions about which error wins or the order of internal validator calls.
