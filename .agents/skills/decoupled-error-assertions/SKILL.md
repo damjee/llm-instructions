@@ -11,21 +11,24 @@ A hallmark of clean code is explicitly signaling errors rather than silently ret
 
 ## Procedure
 
-When writing or refactoring code that asserts an error condition do the following:
+When writing, reviewing, or refactoring assertions of error conditions, use the least specific assertion that satisfies the explicit requirements of the specification.
 
-1. Validate the assertion is free from specific error payload details such as messages
-1.0. Use type or object validation to prove an error was returned
-1.0.0. Use the least specific error validation required by the specification. IE its okay to check you got an error in most cases instead of checking you got a specific error
-1.1. Use generic error types when possible.
-1.2. Use specific error types or classes only when explicitly called for in the specification
-1.3. If the specification explicitly calls for error message or payload validation prefer to place the message specifics into a helper module and pass them within the code using named constants.
+Prefer assertions in the following hierarchy of increasing specificity:
 
-2. Validate the specific assertation does not create unintended coupling to call order. IE if you check a value is out of range but its also invalid and you reject the test because it returned invalid error instead of out of range.
-2.1. Asserting the least specific error object required can reduce such coupling
+Occurrence → Classification → Generic Details → Specific Details
 
-3. If validations fail refactor the assertations only to resolve.
+1. **Occurrence** — Assert that an error occurred using type or object validation, without checking its classification or details.
+2. **Classification** — Assert that the error belongs to a specific type, class, or category without checking its details.
+3. **Generic Details** — Assert the presence or type of an error detail without checking its specific value.
+4. **Specific Details** — Assert specific values within an error message or payload, preferably through named constants defined in a helper module.
 
+Each level introduces additional coupling. Progress to a more specific level only when explicitly required by the specification.
 
+Validate the specific assertion does not create unintended coupling to call order. For example, if a value is both out of range and invalid, the test should not fail because it returned an invalid error instead of an out-of-range error.
+
+- Asserting the least specific error object required can reduce such coupling.
+
+If validations fail, refactor the assertions only to resolve.
 
 ## Examples
 
