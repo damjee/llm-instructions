@@ -24,6 +24,8 @@ Occurrence → Classification → Generic Details → Specific Details
 3. **Generic Details** — Assert the presence or type of an error detail without checking its specific value. Preferably using a helper module and named constants if validating messages.
 4. **Specific Details** — Assert specific values within an error message or payload.
 
+Each level increases coupling increase only when explicitly rquired.
+
 ## Examples
 
 Pseudocode below uses `isFailure` to check the operation's explicit failure signal, not an empty value or an unrelated crash.
