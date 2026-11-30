@@ -37,44 +37,11 @@ Prefer the simplest assertion type in the following hierarchy. Increase specific
 
 In the following pseudocode, `isFailure(result)` checks the operation's explicit failure signal. Keep test inputs and execution unchanged.
 
-### Occurrence
-
-Specification: Reject an out-of-range value.
-
-```text
-Coupled:
-    assert isType(result.error, RangeError)
-
-Decoupled:
-    assert isFailure(result)
-```
-
-### Classification
-
-Specification: Unauthorized access must return an AuthorizationError.
-
-```text
-Coupled:
-    assert isType(result.error, AuthorizationError)
-    assert result.error.message == "Access denied"
-
-Decoupled:
-    assert isType(result.error, AuthorizationError)
-```
-
-### Abstract Details
-
-Specification: Return the prescribed invalid-input error message. Define the expected message as `ErrorMessages.INVALID_INPUT` in a helper module.
-
-```text
-Coupled:
-    assert isFailure(result)
-    assert result.error.message == "Invalid input"
-
-Decoupled:
-    assert isFailure(result)
-    assert result.error.message == ErrorMessages.INVALID_INPUT
-```
+| Specification | Coupled assertion | Decoupled assertion |
+| --- | --- | --- |
+| **Occurrence:** Reject an out-of-range value. | `assert isType(result.error, RangeError)` | `assert isFailure(result)` |
+| **Classification:** Unauthorized access must return an AuthorizationError. | `assert isType(result.error, AuthorizationError)`<br>`assert result.error.message == "Access denied"` | `assert isType(result.error, AuthorizationError)` |
+| **Abstract Details:** Return the prescribed invalid-input error message. Define the expected message as `ErrorMessages.INVALID_INPUT` in a helper module. | `assert isFailure(result)`<br>`assert result.error.message == "Invalid input"` | `assert isFailure(result)`<br>`assert result.error.message == ErrorMessages.INVALID_INPUT` |
 
 ## Code Smells
 
