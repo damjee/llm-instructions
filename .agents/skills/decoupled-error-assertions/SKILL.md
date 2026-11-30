@@ -11,7 +11,7 @@ A hallmark of clean code is explicitly signaling errors rather than silently ret
 
 ## Procedure
 
-When writing, reviewing, or refactoring assertions of error conditions do the following using the [KISS Error Hierarchy](#kiss-error-hierarchy)
+When writing, reviewing, or refactoring assertions of error conditions do the following using the [KISS Error Hierarchy](#kiss-error-hierarchy):
 
 Validate the specific assertion does not create unintended coupling to call order. For example, if a value is both out of range and invalid, the test should not fail because it returned an invalid error instead of an out-of-range error.
 
@@ -21,7 +21,7 @@ If validations fail, refactor the assertions only to resolve.
 
 ### KISS Error Hierarchy
 
-Prefer the simplest assertion type out the following list of increasing specificity:
+Prefer the simplest assertion type out the following list of increasing specificity. Each level increases coupling, increase only when explicitly required:
 
 **Occurrence → Classification → Generic Details → Specific Details**
 
@@ -29,8 +29,6 @@ Prefer the simplest assertion type out the following list of increasing specific
 2. **Classification** — Assert that the error belongs to a specific error type, class, or category without checking its details.
 3. **Generic Details** — Assert the presence or type of an error detail without checking its specific value. Preferably using a helper module and named constants if validating messages.
 4. **Specific Details** — Assert specific values within an error message or payload.
-
-Each level increases coupling increase only when explicitly rquired.
 
 ## Examples
 
