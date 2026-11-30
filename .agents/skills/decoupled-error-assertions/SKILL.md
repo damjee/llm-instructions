@@ -13,11 +13,17 @@ A hallmark of clean code is explicitly signaling errors rather than silently ret
 
 When writing, reviewing, or refactoring assertions of error conditions, use the [KISS Error Hierarchy](#kiss-error-hierarchy) to select the least specific assertation that satisfies the explicit requirements of the specification.
 
+Validate the specific assertion does not create unintended coupling to call order. For example, if a value is both out of range and invalid, the test should not fail because it returned an invalid error instead of an out-of-range error.
+
+- Asserting the least specific error object required can reduce such coupling.
+
+If validations fail, refactor the assertions only to resolve.
+
 ### KISS Error Hierarchy
 
 Prefer the simplest assertion type out the following list of increasing specificity:
 
-Occurrence → Classification → Generic Details → Specific Details
+**Occurrence → Classification → Generic Details → Specific Details**
 
 1. **Occurrence** — Assert that an error occurred using type or object validation, without checking its classification or details.
 2. **Classification** — Assert that the error belongs to a specific error type, class, or category without checking its details.
