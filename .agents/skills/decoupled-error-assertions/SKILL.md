@@ -15,7 +15,7 @@ When writing, reviewing, or refactoring assertions of error conditions, use the 
 
 ### NEST Checklist
 
-Evaluate each error assertion against the explicit specification:
+Trace what each error assertion constrains through its expected values and helpers. Evaluate each constraint against the explicit specification:
 
 1. **Necessity** — Is the assertion required?
 2. **Economy** — Is it the least specific assertion that satisfies the requirement?
