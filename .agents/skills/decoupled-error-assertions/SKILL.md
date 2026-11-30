@@ -13,11 +13,10 @@ A hallmark of clean code is explicitly signaling errors rather than silently ret
 
 When writing, reviewing, or refactoring assertions of error conditions do the following using the [KISS Error Hierarchy](#kiss-error-hierarchy):
 
-Validate the specific assertion does not create unintended coupling to call order. For example, if a value is both out of range and invalid, the test should not fail because it returned an invalid error instead of an out-of-range error.
-
-- Asserting the least specific error object required can reduce such coupling.
-
-If validations fail, refactor the assertions only to resolve.
+1. Validate the error asseration is nessisary to meet requirement.
+2. Validate the error asseration is as simplified as possible.
+3. Valifate the error asseration does not create unintended coupling to call order. For example, if a value is both out of range and invalid, the test should not fail because it returned an invalid error instead of an out-of-range error.
+4. If validations fail, refactor the assertions portion of the test only to resolve.
 
 ### KISS Error Hierarchy
 
