@@ -11,7 +11,7 @@ A hallmark of clean code is explicitly signaling errors rather than silently ret
 
 ## Procedure
 
-When writing, reviewing, or refactoring assertions of error conditions, use the [KISS Error Hierarchy](#kiss-error-hierarchy) to select the least specific assertation that satisfies the explicit requirements of the specification.
+When writing, reviewing, or refactoring assertions of error conditions do the following using the [KISS Error Hierarchy](#kiss-error-hierarchy)
 
 Validate the specific assertion does not create unintended coupling to call order. For example, if a value is both out of range and invalid, the test should not fail because it returned an invalid error instead of an out-of-range error.
 
