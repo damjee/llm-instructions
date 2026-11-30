@@ -9,9 +9,23 @@ description: Design and review assertions of error conditions without coupling t
 
 A hallmark of clean code is explicitly signaling errors rather than silently returning null, zero, or other proxy failure values. Tests that assert error conditions should do so without introducing coupling to error structure, payload, wording, or validation order unless explicitly required by the specification.
 
-## Coupling check
+## Procedure
 
-When you identify a test that asserts an error condition, check what must stay the same for the assertion to pass. For each dependency on error structure, payload, wording, or validation order, point to the explicit requirement that guarantees it. Existing code and tests do not establish that requirement. If you can't point to one, assert the public failure signal without that detail. Keep the case otherwise valid so a different failure cannot make the assertion pass.
+When writing or refactoring code that asserts an error condition do the following:
+
+1. Validate the assertion is free from specific error payload details such as messages
+1.0. Use type or object validation to prove an error was returned
+1.0.0. Use the least specific error validation required by the specification. IE its okay to check you got an error in most cases instead of checking you got a specific error
+1.1. Use generic error types when possible.
+1.2. Use specific error types or classes only when explicitly called for in the specification
+1.3. If the specification explicitly calls for error message or payload validation prefer to place the message specifics into a helper module and pass them within the code using named constants.
+
+2. Validate the specific assertation does not create unintended coupling to call order. IE if you check a value is out of range but its also invalid and you reject the test because it returned invalid error instead of out of range.
+2.1. Asserting the least specific error object required can reduce such coupling
+
+3. If validations fail refactor the assertations only to resolve.
+
+
 
 ## Examples
 
