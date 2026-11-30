@@ -39,9 +39,9 @@ In the following pseudocode, `isFailure(result)` checks the operation's explicit
 
 | Specification | Coupled assertion | Decoupled assertion |
 | --- | --- | --- |
-| **Occurrence:** Reject an out-of-range value. | `assert isType(result.error, RangeError)` | `assert isFailure(result)` |
-| **Classification:** Unauthorized access must return an AuthorizationError. | `assert isType(result.error, AuthorizationError)`<br>`assert result.error.message == "Access denied"` | `assert isType(result.error, AuthorizationError)` |
-| **Abstract Details:** Return the prescribed invalid-input error message. Define the expected message as `ErrorMessages.INVALID_INPUT` in a helper module. | `assert isFailure(result)`<br>`assert result.error.message == "Invalid input"` | `assert isFailure(result)`<br>`assert result.error.message == ErrorMessages.INVALID_INPUT` |
+| Reject an out-of-range value. | `assert isType(result.error, RangeError)` | `assert isFailure(result)` |
+| Unauthorized access must return an AuthorizationError. | `assert isType(result.error, AuthorizationError)`<br>`assert result.error.message == "Access denied"` | `assert isType(result.error, AuthorizationError)` |
+| Return the prescribed invalid-input error message. Define the expected message as `ErrorMessages.INVALID_INPUT` in a helper module. | `assert isFailure(result)`<br>`assert result.error.message == "Invalid input"` | `assert isFailure(result)`<br>`assert result.error.message == ErrorMessages.INVALID_INPUT` |
 
 ## Code Smells
 
