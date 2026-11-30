@@ -18,7 +18,7 @@ When writing, reviewing, or refactoring assertions of error conditions, use the 
 Trace what each error assertion constrains through its expected values and helpers. Evaluate each constraint against the explicit specification:
 
 1. **Necessity** — Is the assertion required?
-2. **Economy** — Is it the least specific assertion that satisfies the requirement?
+2. **Economy** — Preserve the distinctions the specification makes between outcomes. If it distinguishes categories of failure, assert the relevant classification; if rejection alone satisfies it, assert occurrence. Keep details only where they distinguish a specified outcome.
 3. **Sequence Independence** — Is it independent of validation order unless explicitly required?
 4. **Targeted Refactoring** — If any preceding check fails, refactor only the assertions.
 
