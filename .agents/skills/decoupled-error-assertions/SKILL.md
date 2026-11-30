@@ -11,31 +11,27 @@ A hallmark of clean code is explicitly signaling errors rather than silently ret
 
 ## Procedure
 
-When writing, reviewing, or refactoring assertions of error conditions, use the [NEST Checklist](#nest-checklist) with the [KISS Error Hierarchy](#kiss-error-hierarchy).
-
 ### NEST Checklist
 
-Trace what each error assertion constrains through its expected values and helpers. Evaluate each constraint against the explicit specification:
+Trace each operation’s failure assertion through expected values and helpers. Check it against the explicit specification. Review standalone diagnostic-formatting contracts separately.
 
-1. **Necessity** — Is the assertion required?
-2. **Economy** — Preserve the distinctions the specification makes between outcomes. If it distinguishes categories of failure, assert the relevant classification; if rejection alone satisfies it, assert occurrence. Keep details only where they distinguish a specified outcome.
-3. **Sequence Independence** — Is it independent of validation order unless explicitly required?
-4. **Targeted Refactoring** — If any preceding check fails, refactor only the assertions.
+1. **Necessity** — Check only specified behavior.
+2. **Economy** — Preserve specified distinctions: check occurrence for rejection alone, classification for a required reason, and details only when required.
+3. **Sequence Independence** — Assert validation order only when specified.
+4. **Targeted Refactoring** — Refactor only assertions; preserve inputs and execution.
 
-### KISS Error Hierarchy
+### Assertion Levels
 
-Prefer the simplest assertion type in the following hierarchy. Increase specificity only when explicitly required:
+Choose the first level that proves the requirement. Add checks only for further requirements.
 
 **Occurrence → Classification → Abstract Details → Concrete Details**
 
-1. **Occurrence** — Assert that an error occurred using type or object validation, without checking its classification or details.
-2. **Classification** — Assert that the error belongs to a specific error type, class, or category without checking its details.
-3. **Abstract Details** — Assert the presence or type of required error details, or validate their values indirectly through named constants defined in a helper module.
-4. **Concrete Details** — Assert required error detail values directly.
+1. **Occurrence** — Check the explicit failure signal.
+2. **Classification** — Match the required failure type or category.
+3. **Abstract Details** — Check required presence or type, or compare against a named constant from a helper module.
+4. **Concrete Details** — Compare required values directly.
 
 ## Examples
-
-In the following pseudocode, `isFailure(result)` checks the operation's explicit failure signal. Keep test inputs and execution unchanged.
 
 | Specification | Coupled assertion | Decoupled assertion |
 | --- | --- | --- |
