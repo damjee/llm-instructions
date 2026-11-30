@@ -11,24 +11,18 @@ A hallmark of clean code is explicitly signaling errors rather than silently ret
 
 ## Procedure
 
-When writing, reviewing, or refactoring assertions of error conditions, use the least specific assertion that satisfies the explicit requirements of the specification.
+When writing, reviewing, or refactoring assertions of error conditions, use the KISS error assertation heigharchy to select the least specific assertation that satisfies the explicit requirements of the specification.
 
-Prefer assertions in the following hierarchy of increasing specificity:
+### KISS Error Hierarchy
+
+Prefer the simplest assertion type out the following list of increasing specificity:
 
 Occurrence → Classification → Generic Details → Specific Details
 
 1. **Occurrence** — Assert that an error occurred using type or object validation, without checking its classification or details.
-2. **Classification** — Assert that the error belongs to a specific type, class, or category without checking its details.
-3. **Generic Details** — Assert the presence or type of an error detail without checking its specific value.
-4. **Specific Details** — Assert specific values within an error message or payload, preferably through named constants defined in a helper module.
-
-Each level introduces additional coupling. Progress to a more specific level only when explicitly required by the specification.
-
-Validate the specific assertion does not create unintended coupling to call order. For example, if a value is both out of range and invalid, the test should not fail because it returned an invalid error instead of an out-of-range error.
-
-- Asserting the least specific error object required can reduce such coupling.
-
-If validations fail, refactor the assertions only to resolve.
+2. **Classification** — Assert that the error belongs to a specific error type, class, or category without checking its details.
+3. **Generic Details** — Assert the presence or type of an error detail without checking its specific value. Preferably using a helper module and named constants if validating messages.
+4. **Specific Details** — Assert specific values within an error message or payload.
 
 ## Examples
 
