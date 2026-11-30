@@ -11,7 +11,7 @@ A hallmark of clean code is explicitly signaling errors rather than silently ret
 
 ## Procedure
 
-When writing, reviewing, or refactoring assertions of error conditions, use the KISS error assertation heigharchy to select the least specific assertation that satisfies the explicit requirements of the specification.
+When writing, reviewing, or refactoring assertions of error conditions, use the [KISS Error Hierarchy](#kiss-error-hierarchy) to select the least specific assertation that satisfies the explicit requirements of the specification.
 
 ### KISS Error Hierarchy
 
