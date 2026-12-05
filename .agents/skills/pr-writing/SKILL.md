@@ -5,14 +5,14 @@ description: Write or revise pull request titles and descriptions from the diff 
 
 # Pull Request Writing
 
-## Philosophy
+## Overview
 
-Show reviewers where to focus and what the evidence supports.
+Use repository specific guidelines, layouts, and requirements when they exist. Write PRs with concise high impact word choice. Use the template [PR_TEMPLATE.md](./PR_TEMPLATE.md) when no other standards exist. When standards are vague default to a layout as close as possible to the template. Ensure that the PR has a clear title, summary, description of change, and reason for change documentation. Use domain tags, descriptions, and domain language to increase clarity without adding excessive verbiage.
 
 ## Method
 
 1. Read the diff against its intended base; review linked requests and check results. Title the main change at the affected layer. Put useful metadata or context on one plain line above the sections. No parenthetical disclaimers.
-2. Follow the repository’s PR submission guidelines and template when they differ. Otherwise, read and use [PR_TEMPLATE.md](./PR_TEMPLATE.md). Replace its placeholders and omit empty optional fields. Keep these purposes distinct:
+2. Follow the repository’s PR submission guidelines and template when they differ. Otherwise, read and use . Replace its placeholders and omit empty optional fields. Keep these purposes distinct:
    - **Summary:** State the problem or unmet need, with its origin or trigger and concrete cause where known, then explain how the change addresses it at a high level. For bug fixes, inspect revision history and link the verified introducing commit. If introduction is unverified, say so and give the earliest confirmed bad revision or known trigger.
    - **Description:** Name the component and exact rule, data flow, or behavior changed. For behavior, give before/after; skip broad outcomes and file lists.
    - **Motivation:** State the consequence prevented or requirement met. Explain the choice of approach when material and supported. Keep routine fixes brief; don't repeat the problem or change, or guess intent.
