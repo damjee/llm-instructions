@@ -1,19 +1,17 @@
 ---
 name: readme-writing
-description: Write or revise a repository README so its intended readers can understand the project and take their first useful step.
+description: Write or revise a repository README so its intended readers can decide whether the project fits and take their first useful step.
 ---
 
 # README Writing
 
 ## Philosophy
 
-A README is the project's front door. Help the reader decide whether the project fits and get to a first success.
+A README helps a new reader decide whether the project fits and reach a first success without knowing the repository already.
 
-## Procedure
+## Method
 
-1. Identify the intended reader and likely first task. Inspect the repository's instructions, configuration, and examples for what actually works today.
-2. Open with what the project does and who it helps. State any limitation that changes whether the reader should use it.
-3. Show the shortest useful path for that reader. For runnable software, put prerequisites before a copyable command and show how to recognize success. For a collection or reference repo, lead with the relevant entry point instead of inventing setup.
-4. Link to deeper instructions where needed. Keep the README focused on the first visit rather than duplicating reference material.
-
-Check commands and links against the repository, and run the example when practical. Mark consequential gaps instead of filling them with guesses. Cut generic benefits, empty sections, and file listings that do not help a reader act.
+1. Identify the reader, the version or checkout they are using, and their first useful task. Follow any repository README convention. Use the existing README for context, then check claims against the relevant manifest, scripts, examples, or release instructions. Keep plans separate from what is available now.
+2. Lead with what the project does in concrete terms and any limit that affects whether the reader should use it. Describe the outcome, not a list of technologies or generic benefits.
+3. Give that reader one complete path. For runnable software, name prerequisites and where to run the commands; use an available input and show the result or where to find it. For a collection or reference repo, point to the right starting material and what to do with it instead of adding an installation section.
+4. Check commands and links against the target version and run the example when practical. Omit unneeded unverified claims; if a missing fact blocks first use, say what remains unverified rather than substituting a plausible command. Link to deeper material instead of duplicating it.

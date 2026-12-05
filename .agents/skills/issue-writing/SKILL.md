@@ -1,6 +1,6 @@
 ---
 name: issue-writing
-description: Draft or revise repository issues for bug reports, feature requests, or engineering work that someone needs to triage or implement.
+description: Draft or revise a repository issue so a maintainer can triage a bug or tell when a proposed change is complete.
 ---
 
 # Issue Writing
@@ -9,11 +9,11 @@ description: Draft or revise repository issues for bug reports, feature requests
 
 An issue gives the next person enough context to decide what to do and know when the work is done.
 
-## Procedure
+## Method
 
-Follow the repository's issue template when present. Title the issue with the specific symptom or outcome, then lead with the problem and its impact.
+Use the relevant repository issue template or form. Title the issue with the specific symptom or desired outcome, not a guessed fix. Lead with the affected workflow and why it matters.
 
-- **Bug:** Separate observed from expected behavior. Include the smallest known reproduction, relevant version or environment, and evidence where it aids triage. State what is not yet known; do not present a suspected cause as fact.
-- **Feature or task:** Describe the use case and desired outcome. Include observable acceptance criteria and constraints that affect delivery. Distinguish requirements from suggested approaches.
+- **Bug:** Separate observed from expected behavior. Make the report reproducible: include required starting state, inputs, sequence, and the actual result. Distinguish a reported reproduction from one you verified. Add version, frequency, evidence, or a known workaround when it helps triage. Keep a useful hypothesis separate from observations; leave the cause or affected scope open when the evidence does not establish it.
+- **Feature or task:** Describe who needs what and why. Turn stated requirements into observable outcomes, including constraints or exclusions that affect acceptance. Keep implementation ideas separate; do not promote them or unresolved decisions into requirements.
 
-Keep the issue to one coherent outcome. Make scope boundaries explicit when readers could otherwise assume more. Include links and context that help the next decision; omit generic rationale, speculative requirements, and steps that merely restate the title.
+Keep one coherent outcome and link context that helps the next decision. If a fact needed to reproduce, prioritize, or accept the work is missing, name that gap and preserve the useful facts already known. In required fields, distinguish unknown from not applicable instead of filling in assumptions.
