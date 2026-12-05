@@ -12,18 +12,16 @@ Follow repository PR requirements. Use [PR_TEMPLATE.md](./PR_TEMPLATE.md) where 
 ## Method
 
 1. Read the diff against its intended base, the linked issues, and the check results. Inspect history for bug fixes.
-2. Use the repository's required layout first; use the sidecar for unspecified sections. Replace placeholders and omit empty optional fields. Apply the definitions below even when the repository uses different headings.
+2. Use the repository's required layout first; use the sidecar for unspecified sections. Replace placeholders and omit empty optional fields. Use the guidance under Contents even when the repository uses different headings.
 3. Put proof where it supports a claim. For material checks, state what passed, failed, is pending, or was not run, and what it covers. Add a separate section only if the reviewer needs a distinct action or the repository requires it. Check boxes only with evidence.
 
-## PR fields
+## Contents
 
-| Field | Definition |
-| --- | --- |
-| Title | Name the main change in a short imperative phrase at the affected layer: “Prevent duplicate import emails,” not “Update import logic.” |
-| Topic | Name the subsystem or kind of work in a few domain words. Use a repository prefix or one metadata line only when it adds information. |
-| Summary | Say when or where the problem appears, what causes it, and how this PR addresses it. For a regression, link the verified introducing commit. If unknown, give the earliest confirmed bad revision or known trigger and say what is unverified. |
-| Description of Change | Describe the component and the exact rule, data flow, or behavior that changed. Give before and after when behavior changes. Skip file inventories. |
-| Reason for Change | Say why the work is needed: fix a bug, meet a requirement, or achieve a stated objective. Under **Motivation**, give that reason and, if the approach matters, the supported tradeoff. Use one section, not two. Don't repeat the summary or invent intent. |
+- **Title:** Name the main change in a short imperative phrase at the affected layer: “Prevent duplicate import emails,” not “Update import logic.”
+- **Topic:** Name the subsystem or kind of work in a few domain words. Use a repository prefix or one metadata line only when it adds information.
+- **Summary:** Say when or where the problem appears, what causes it, and how this PR addresses it. For a regression, link the verified introducing commit. If unknown, give the earliest confirmed bad revision or known trigger and say what is unverified.
+- **Description of Change:** Describe the component and the exact rule, data flow, or behavior that changed. Give before and after when behavior changes. Skip file inventories.
+- **Reason for Change:** Say why the work is needed: fix a bug, meet a requirement, or achieve a stated objective. Under **Motivation**, give that reason and, if the approach matters, the supported tradeoff. Use one section, not two. Don't repeat the summary or invent intent.
 
 ## Metadata
 
