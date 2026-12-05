@@ -8,7 +8,7 @@ Title: <Specific change at the affected layer>
 
 ## Description of Change
 
-<What changed in the code: the component and exact rule, data flow, or before/after behavior. Skip file inventories.>
+<Give verifiable facts: what changed, how it works, when it applies, and where it takes effect. Give before and after when behavior changes. Omit irrelevant details, opinions, and reasons; put why in Motivation.>
 
 ## Motivation
 

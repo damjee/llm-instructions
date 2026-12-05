@@ -23,7 +23,12 @@ Follow repository PR requirements. Use [PR_TEMPLATE.md](./PR_TEMPLATE.md) where 
   - **New feature:** Say who can do what now and what need it meets.
   - **Bug fix:** Say when or where it fails, what causes it if known, and how the change fixes it. For a regression, link the verified introducing commit. If unknown, give the earliest confirmed bad revision or known trigger and say what is unverified.
   - **Other change:** Name the affected component or workflow, what changes for it, and the objective. Say if external behavior stays the same when that distinction matters.
-- **Description of Change:** Describe the component and the exact rule, data flow, or behavior that changed. Give before and after when behavior changes. Skip file inventories.
+- **Description of Change:** State facts a reviewer can verify in the diff, checks, or observed behavior. Cover the relevant details:
+  - **What:** Name the behavior, interface, or state that changed. Give before and after when behavior changes.
+  - **How:** Name the rule, mechanism, or data flow the change uses.
+  - **When:** State the trigger, condition, or point in the workflow where it applies.
+  - **Where:** Name the affected component, layer, or surface. Don't list files as a substitute.
+  - Put **why**, opinions, and judgments about the approach in **Motivation**, not here.
 - **Reason for Change:** Say why the work is needed: fix a bug, meet a requirement, or achieve a stated objective. Under **Motivation**, give that reason and, if the approach matters, the supported tradeoff. Use one section, not two. Don't repeat the summary or invent intent.
 
 ## Metadata
