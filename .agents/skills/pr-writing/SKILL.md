@@ -7,11 +7,11 @@ description: Draft or revise a pull request title and description from the actua
 
 ## Philosophy
 
-A pull request description helps reviewers decide what needs attention and how much confidence the evidence supports.
+Show reviewers where to focus and what the evidence supports.
 
 ## Method
 
-1. Read the diff against the intended base, the linked request if available, the verification results, and the repository's pull request template. Use the request for intent and the diff for what this patch actually changes. Title the PR with its main change; open with what changed and why. If behavior changed, describe the before and after.
-2. Explain the consequential decisions or risks, such as a contract change, compatibility concern, or rollout dependency. Point reviewers to the area or choice that merits a closer look. Name unfinished scope when it affects review; a partial fix is not the whole requested outcome.
-3. Match verification claims to what was actually run on the change. Distinguish checks that passed or failed from checks that are pending or not run. Name the relevant check and result; give a command or reproduction when it helps reviewers repeat it. Do not infer broader coverage from a narrow check.
-4. Link relevant issues; use closing keywords only when the patch fully resolves the issue. Drop empty optional sections and file-by-file narration. Keep required template fields, but do not check off work or verification without evidence.
+1. Follow the repository PR template. Read the diff against the intended base for actual changes, the linked request for intent (if available), and the verification results. Title the PR with its main change; lead with what changed and why. For behavior changes, describe before and after.
+2. Explain consequential decisions or risks (e.g., contracts, compatibility, rollout). Point reviewers to the area or decision worth a closer look. Flag unfinished scope that affects review.
+3. Report actual verification on this change. Name relevant checks and their status: passed, failed, pending, or not run. Give a command or reproduction when it helps repeat the check. Do not extrapolate coverage.
+4. Link relevant issues; use closing keywords only for full resolution. Drop empty optional sections and file-by-file narration. Keep required fields; check off work or verification only with evidence.
