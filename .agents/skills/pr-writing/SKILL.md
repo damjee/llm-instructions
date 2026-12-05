@@ -1,6 +1,6 @@
 ---
 name: pr-writing
-description: Draft or revise a pull request title and description from the actual change and verification evidence so reviewers know what to inspect.
+description: Write or revise pull request titles and descriptions from the diff and checks.
 ---
 
 # Pull Request Writing
@@ -11,7 +11,10 @@ Show reviewers where to focus and what the evidence supports.
 
 ## Method
 
-1. Follow the repository PR template. Read the diff against the intended base for actual changes, the linked request for intent (if available), and the verification results. Title the PR with the main change at the layer it affects; lead with what changed and why. For behavior changes, describe before and after.
-2. Explain consequential decisions or risks (e.g., contracts, compatibility, rollout). Attach each constraint to the action it governs. Point reviewers to the area or decision worth a closer look. Flag unfinished scope that affects review.
-3. Report actual verification on this change. Name relevant checks and their status: passed, failed, pending, or not run. Give a command or reproduction when it helps repeat the check. Do not extrapolate coverage.
-4. Link relevant issues; use closing keywords only for full resolution. Drop empty optional sections and file-by-file narration. Keep required fields; check off work or verification only with evidence.
+1. Read the diff against its intended base; review linked requests and check results. Title the main change at the affected layer. Put useful metadata or context on one plain line above the sections. No parenthetical disclaimers.
+2. Default to `## Summary`, `## Description of Change`, then `## Motivation`. Follow required template headings; keep the three purposes distinct:
+   - **Summary:** State the problem or unmet need, with its origin or trigger and concrete cause where known, then explain how the change addresses it at a high level.
+   - **Description:** Name the component and exact rule, data flow, or behavior changed. For behavior, give before/after; skip broad outcomes and file lists.
+   - **Motivation:** State the consequence prevented or requirement met. Explain the choice of approach when material and supported. Keep routine fixes brief; don't repeat the problem or change, or guess intent.
+3. Put only decision-relevant proof or safeguards in the section they support. No stock Verification or Deploy sections. Add one only for a distinct material reviewer action, check, or template requirement. For material checks, give status (passed, failed, pending, not run), coverage, and limits; give a reproduction if useful. Name each safeguard’s step and protected outcome. Flag review-relevant risks and unfinished scope.
+4. Explain issue links; use closing keywords only for full resolution. Suggest only applicable existing labels, tags, or milestones; milestones require a known delivery target. Keep required fields; check boxes only with evidence. Cut repetition and empty optional sections.
