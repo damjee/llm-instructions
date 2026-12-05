@@ -13,7 +13,7 @@ Show reviewers where to focus and what the evidence supports.
 
 1. Read the diff against its intended base; review linked requests and check results. Title the main change at the affected layer. Put useful metadata or context on one plain line above the sections. No parenthetical disclaimers.
 2. Default to `## Summary`, `## Description of Change`, then `## Motivation`. Follow required template headings; keep the three purposes distinct:
-   - **Summary:** State the problem or unmet need, with its origin or trigger and concrete cause where known, then explain how the change addresses it at a high level.
+   - **Summary:** State the problem or unmet need, with its origin or trigger and concrete cause where known, then explain how the change addresses it at a high level. For bug fixes, inspect revision history and link the verified introducing commit. If introduction is unverified, say so and give the earliest confirmed bad revision or known trigger.
    - **Description:** Name the component and exact rule, data flow, or behavior changed. For behavior, give before/after; skip broad outcomes and file lists.
    - **Motivation:** State the consequence prevented or requirement met. Explain the choice of approach when material and supported. Keep routine fixes brief; don't repeat the problem or change, or guess intent.
 3. Put only decision-relevant proof or safeguards in the section they support. No stock Verification or Deploy sections. Add one only for a distinct material reviewer action, check, or template requirement. For material checks, give status (passed, failed, pending, not run), coverage, and limits; give a reproduction if useful. Name each safeguard’s step and protected outcome. Flag review-relevant risks and unfinished scope.
