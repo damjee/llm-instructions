@@ -5,28 +5,16 @@ description: Write or revise pull request titles and descriptions from the diff 
 
 # Pull Request Writing
 
-Follow the repository’s PR submission guidelines and template when they differ from this skill. Otherwise, use the default template below. Read the diff against its intended base, linked work, and check results. Replace the placeholders and omit the optional line if it adds nothing.
+## Philosophy
 
-## Default template
+Show reviewers where to focus and what the evidence supports.
 
-```markdown
-Title: <Specific change at the affected layer>
+## Method
 
-<Optional: topic · related issue · relevant repository metadata>
-
-## Summary
-
-<When or where the problem appears, its verified cause, and how this PR addresses it. For a bug, inspect history and link the verified introducing commit. If it is unknown, say so and give the earliest confirmed failure or known trigger.>
-
-## Description of Change
-
-<What changed in the code: the component and exact rule, data flow, or before/after behavior. Skip file inventories.>
-
-## Motivation
-
-<Why make the change. If the choice of approach matters, name the supported tradeoff. Don’t repeat the problem or the implementation.>
-```
-
-Include evidence or a safeguard only if it helps review. Say what a check verified or what a step protects, with material limits. Add a separate section only if required or if the reviewer has a distinct action.
-
-Use existing labels, tags, and milestones only when applicable. Close an issue only if the PR resolves it. Check required boxes only with evidence.
+1. Read the diff against its intended base; review linked requests and check results. Title the main change at the affected layer. Put useful metadata or context on one plain line above the sections. No parenthetical disclaimers.
+2. Follow the repository’s PR submission guidelines and template when they differ. Otherwise, read and use [PR_TEMPLATE.md](./PR_TEMPLATE.md). Replace its placeholders and omit empty optional fields. Keep these purposes distinct:
+   - **Summary:** State the problem or unmet need, with its origin or trigger and concrete cause where known, then explain how the change addresses it at a high level. For bug fixes, inspect revision history and link the verified introducing commit. If introduction is unverified, say so and give the earliest confirmed bad revision or known trigger.
+   - **Description:** Name the component and exact rule, data flow, or behavior changed. For behavior, give before/after; skip broad outcomes and file lists.
+   - **Motivation:** State the consequence prevented or requirement met. Explain the choice of approach when material and supported. Keep routine fixes brief; don't repeat the problem or change, or guess intent.
+3. Put only decision-relevant proof or safeguards in the section they support. No stock Verification or Deploy sections. Add one only for a distinct material reviewer action, check, or template requirement. For material checks, give status (passed, failed, pending, not run), coverage, and limits; give a reproduction if useful. Name each safeguard’s step and protected outcome. Flag review-relevant risks and unfinished scope.
+4. Explain issue links; use closing keywords only for full resolution. Suggest only applicable existing labels, tags, or milestones; milestones require a known delivery target. Keep required fields; check boxes only with evidence. Cut repetition and empty optional sections.
