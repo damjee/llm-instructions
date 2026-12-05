@@ -1,20 +1,49 @@
 ---
 name: pr-writing
-description: Write or revise pull request titles and descriptions from the diff and checks.
+description: Write or revise pull request titles, descriptions, and review comments from the diff and checks.
 ---
 
 # Pull Request Writing
 
 ## Overview
 
-Use repository specific guidelines, layouts, and requirements when they exist. Write PRs with concise high impact word choice. Use the template [PR_TEMPLATE.md](./PR_TEMPLATE.md) when no other standards exist. When standards are vague default to a layout as close as possible to the template. Ensure that the PR has a clear title, summary, description of change, and reason for change documentation. Use domain tags, descriptions, and domain language to increase clarity without adding excessive verbiage.
+Follow repository PR requirements. Use [PR_TEMPLATE.md](./PR_TEMPLATE.md) where the repository leaves the layout open. Write a concise title, summary, description of change, and reason for change. Use the repository's domain terms and metadata to classify the work.
 
 ## Method
 
-1. Read the diff against its intended base; review linked requests and check results. Title the main change at the affected layer. Put useful metadata or context on one plain line above the sections. No parenthetical disclaimers.
-2. Follow the repository’s PR submission guidelines and template when they differ. Otherwise, read and use . Replace its placeholders and omit empty optional fields. Keep these purposes distinct:
-   - **Summary:** State the problem or unmet need, with its origin or trigger and concrete cause where known, then explain how the change addresses it at a high level. For bug fixes, inspect revision history and link the verified introducing commit. If introduction is unverified, say so and give the earliest confirmed bad revision or known trigger.
-   - **Description:** Name the component and exact rule, data flow, or behavior changed. For behavior, give before/after; skip broad outcomes and file lists.
-   - **Motivation:** State the consequence prevented or requirement met. Explain the choice of approach when material and supported. Keep routine fixes brief; don't repeat the problem or change, or guess intent.
-3. Put only decision-relevant proof or safeguards in the section they support. No stock Verification or Deploy sections. Add one only for a distinct material reviewer action, check, or template requirement. For material checks, give status (passed, failed, pending, not run), coverage, and limits; give a reproduction if useful. Name each safeguard’s step and protected outcome. Flag review-relevant risks and unfinished scope.
-4. Explain issue links; use closing keywords only for full resolution. Suggest only applicable existing labels, tags, or milestones; milestones require a known delivery target. Keep required fields; check boxes only with evidence. Cut repetition and empty optional sections.
+1. Read the diff against its intended base, the linked issues, and the check results. Inspect history for bug fixes.
+2. Use the repository's required layout first; use the sidecar for unspecified sections. Replace placeholders and omit empty optional fields. Apply the definitions below even when the repository uses different headings.
+3. Put proof where it supports a claim. For material checks, state what passed, failed, is pending, or was not run, and what it covers. Add a separate section only if the reviewer needs a distinct action or the repository requires it. Check boxes only with evidence.
+
+## PR fields
+
+| Field | Definition |
+| --- | --- |
+| Title | Name the main change in a short imperative phrase at the affected layer: “Prevent duplicate import emails,” not “Update import logic.” |
+| Topic | Name the subsystem or kind of work in a few domain words. Use a repository prefix or one metadata line only when it adds information. |
+| Summary | Say when or where the problem appears, what causes it, and how this PR addresses it. For a regression, link the verified introducing commit. If unknown, give the earliest confirmed bad revision or known trigger and say what is unverified. |
+| Description of Change | Describe the component and the exact rule, data flow, or behavior that changed. Give before and after when behavior changes. Skip file inventories. |
+| Reason for Change | Say why the work is needed: fix a bug, meet a requirement, or achieve a stated objective. Under **Motivation**, give that reason and, if the approach matters, the supported tradeoff. Use one section, not two. Don't repeat the summary or invent intent. |
+
+## Metadata
+
+- **Labels:** Use existing repository labels for the change type or affected area. Don't add redundant labels or invent new ones.
+- **Milestone:** Use the designated milestone only when the work has a known delivery target.
+- **Tags and prefixes:** Follow repository conventions for PR classifications. Git release tags do not classify PRs. Don't create labels, milestones, or tags without authorization.
+- **Linked issues:** Link the issues this change addresses. Use a closing keyword only for full resolution. Keep links on the metadata line or in the summary unless the repository requires a separate section.
+
+## Review comments
+
+When asked for review feedback, write `label (decoration): subject`. The subject states the finding, not just the topic. Add only what the label requires; give the code location unless the comment is already inline.
+
+| Label | Required content |
+| --- | --- |
+| `issue` | Expected behavior or constraint, actual behavior, and consequence. |
+| `suggestion` | Proposed improvement and why it is better. |
+| `question` | What is uncertain and what would resolve it. |
+| `nitpick` | A minor preference and the requested edit. |
+| `todo` | A small necessary change and what must be done. |
+| `praise` | The specific choice that works well and why. |
+| `note` | Relevant information that needs no action. |
+
+Use `blocking` when resolution is required before merge and `non-blocking` when it is not. Use `if-minor` for a request worth doing only if the fix is small, and only where the repository uses it. Certainty is separate from severity: an unverified concern is a question, not an established issue.
