@@ -1,12 +1,15 @@
 # PR analysis working artifact.
 # Replace null placeholders; use empty lists for sections with no applicable entries.
-# Preserve matching What and How IDs.
+# Preserve matching What, How, and Justification IDs.
 
 why:
-  # Identify the problem, requirement, or objective motivating the PR.
-  # Cite the relevant issue, specification, request, or commit.
-  reason_for_change:
-    - reason: null
+  # Extract each distinct problem, requirement, or objective and its desired outcome
+  # from the originating request, linked issues, specifications, and relevant history.
+  # Record each motivation independently with its source; do not invent missing intent.
+  motivation:
+    - id: M1
+      problem: null # problem, requirement, or objective
+      desired_outcome: null
       sources: []
       # For regressions, record the trigger, known cause, and verified introducing commit.
       # If introduction is unverified, record the earliest confirmed bad revision
@@ -18,16 +21,21 @@ why:
         earliest_confirmed_bad_revision: null
         unknown: []
 
-  # Explain why specific implementation choices were made.
-  # Cite the rationale and reference the corresponding How entries.
-  # Record material constraints or rejected alternatives when documented.
-  # Distinguish documented intent from inference; do not invent missing reasons.
-  implementation_choices:
-    - change_ids: []
+  # Write exactly one justification per How entry, using its ID.
+  # Identify the motivations or other changes that necessitate it, explain why
+  # this implementation was selected, and record material constraints or tradeoffs.
+  # Cite the rationale. Distinguish documented intent from technical inference.
+  # For incidental changes, identify a reason if known; otherwise record unknown.
+  # Do not force a link to a motivation or invent a justification.
+  justification:
+    - id: W1
+      motivation_ids: []
+      necessitated_by_change_ids: [] # other How IDs requiring this change
       reason: null
       basis: null # documented | inferred | unknown
       sources: []
       constraints: []
+      tradeoffs: []
       rejected_alternatives: []
 
 # Inventory every changed line, including deleted lines and test code.
@@ -53,11 +61,69 @@ how:
     change: null
     classification: null # core | supporting | incidental
 
-# Determine the blast radius from What and How. Trace affected modules, callers,
-# dependencies, interfaces, data flows, and behavior beyond the edited lines.
-# Identify changed or preserved contracts when relevant. Reference How IDs.
-# Do not speculate about benefits or claim unverified effects as facts.
+# Change Impact Analysis (CIA)
+# Use What to identify changed symbols in the base and head.
+# Trace direct and transitive dependents through references, calls, imports,
+# type relationships, and data flows. Check both revisions for removed edges.
+# Use How and inspect the dependent code to determine the effect at each step.
+# Stop tracing a branch when its changed effect does not propagate further.
+# Distinguish confirmed effects from potential effects; reachability alone
+# does not establish a functional or structural change.
+# Identify public interface changes, dependency changes, and affected contracts.
+# Deduplicate entities by fully qualified identity. Reference the causal How IDs.
 impact:
-  - change_ids: []
-    affected: null
-    effect: null
+  # Record affected unmodified entities, including the dependency path establishing
+  # the effect. Use shortest confirmed affected path for distance where known.
+  # A direct dependent is distance 1; indirect dependents have distance >= 2.
+  affected:
+    - change_ids: []
+      symbol: null
+      dependency_distance: null
+      dependency_path: []
+      effect: null
+      status: null # confirmed | potential
+      evidence: []
+
+  # Count added and removed lines from the diff (not net line change).
+  # Count unique modified files, modules, and symbols from What.
+  # Count unique unmodified symbols with confirmed effects by their shortest
+  # confirmed distance, so direct and indirect counts do not overlap.
+  # Propagation depth is the maximum confirmed affected distance (0 if none).
+  # If coverage is partial, counts reflect confirmed findings only, not totals.
+  # Use null for unmeasurable values; use 0 only for verified absence.
+  metrics:
+    lines_added: null
+    lines_removed: null
+    files_changed: null
+    modules_changed: null
+    symbols_changed: null
+    direct_dependents_affected: null
+    indirect_dependents_affected: null
+    propagation_depth: null
+
+  # Record concrete additions, removals, or modifications of public interfaces.
+  interface_changes:
+    - change_ids: []
+      interface: null
+      operation: null # added | modified | removed
+      effect: null
+
+  # Record concrete additions or removals of dependency relationships.
+  dependency_changes:
+    - change_ids: []
+      dependent: null
+      dependency: null
+      operation: null # added | removed
+
+  # Record material preserved or broken contracts, with evidence.
+  compatibility_changes:
+    - change_ids: []
+      contract: null
+      effect: null
+      status: null # preserved | broken | unknown
+      evidence: []
+
+  # Disclose untraced paths, unavailable sources, or dynamic relationships
+  # that prevent a complete analysis. Do not assign severity or risk scores.
+  coverage: null # complete | partial | unknown
+  limitations: []

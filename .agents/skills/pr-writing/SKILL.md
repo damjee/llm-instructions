@@ -20,13 +20,14 @@ Follow repository PR requirements. Use [PR_TEMPLATE.md](./PR_TEMPLATE.md) where 
 ## Procedure
 
 1. Read the diff against its intended base, linked issues, requirements, commit history, relevant checks, and repository metadata. Create a YAML working copy of [PR_ANALYSIS_TEMPLATE.yaml](./PR_ANALYSIS_TEMPLATE.yaml).
-2. Fill Why: reason for the change.
+2. Fill Why: extract each motivation, its desired outcome, and its sources.
 3. Fill What: inventory the entire diff before interpreting it.
-4. Fill How: describe each inventory entry, then classify all entries using Core Change Identification.
-5. Complete Why: reasons for implementation choices. Fill Impact using the completed What and How.
-6. Write Description of Change and Reason for Change from the analysis. Use core changes to establish the description; include supporting changes and impact when material to review. Exclude incidental details unless relevant to a review decision.
-7. Derive Summary from the description and reason, then write the title and metadata.
-8. Apply Chain of Density to the final PR: identify missing material facts, replace vague or redundant wording with those facts without increasing length, and repeat while clarity improves. Preserve specific technical facts and necessary context; do not compress at the expense of accuracy or readability. Use the required repository layout or the default PR template.
+4. Fill How: describe every What entry, then classify all entries using Core Change Identification (CCI).
+5. Complete Why: iterate through How in inventory order and justify each entry using the same ID. Link the motivations or other changes that necessitate it.
+6. Fill Impact using Change Impact Analysis (CIA): trace dependencies from changed symbols, record concrete downstream effects, identify interface, dependency, and compatibility changes, then deduplicate and calculate metrics. Record the limits of the analysis; do not assign impact severity.
+7. Write Description of Change and Reason for Change from the analysis. Use core changes to establish the description; include supporting changes and impact when material to review. Exclude incidental details unless relevant to a review decision.
+8. Derive Summary from the description and reason, then write the title and metadata.
+9. Apply Chain of Density to the final PR: identify missing material facts, replace vague or redundant wording with those facts without increasing length, and repeat while clarity improves. Preserve specific technical facts and necessary context; do not compress at the expense of accuracy or readability. Use the required repository layout or the default PR template.
 
 Keep the analysis as a separate working artifact; do not include it in the PR or commit it with the code.
 
