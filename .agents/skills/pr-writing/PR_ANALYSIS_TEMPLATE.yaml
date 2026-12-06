@@ -1,32 +1,43 @@
-why:
-  motivation:
-    - problem: # Describe the problem this PR is attemping to address.
-      desired_outcome: # State the desired outcome of this solution is successful
-      regression: # Include when bugfixing
-        trigger: null # Only include if known
-        cause: null # Only include if known
-        introducing_commit: null
-        earliest_confirmed_bad_revision: null
+motivation:
+  - problem: null # Describe the problem or requirement this PR addresses.
+    desired_outcome: null # State the intended outcome if the change succeeds.
 
-what: # List each code change included in this PR. One entry per change.
-  - change: # Describe precisely what code is being changed, do not include why, or how it was change
-    detail:
-      module_affected: [] # List the modules created/updated/deleted
-      method_affected_count: # number of functions created/updated/deleted
-      api_change_count: # of public methods/callers changed
-      new_entities: [] # List the new public namespace/modules/classes created as a result of this change
+    origin: # List exact references that initiated the work. Omit unused categories.
+      issues: []
+      pull_requests: []
+      commits: []
+      specifications: []
+      requests: []
+
+    regression: # Include when addressing a regression. Record only known facts.
+      trigger: null
+      cause: null
+      introducing_commit: null # Link the verified introducing commit.
+      earliest_confirmed_bad_revision: null # Use when introduction is unverified.
+
+changes: # One entry per distinct code change.
+  - change: null # Precisely summarize what code changed and where, without how or why. Do not reproduce the diff or line ranges.
+
     method:
-      description: # describe how the change was made concisely so a lay human can understand
+      description_of_change: null # Concisely explain how the functionality differs from before in human-readable language.
+      classification: null # core | supporting | incidental
+
     justification:
+      reason_for_change: null # Explain why this implementation choice was made. Distinguish known reasons from inference; do not invent intent.
       constraints: []
       tradeoffs: []
       rejected_alternatives: []
-    impact:
+
+    impact: # Use CIA to measure the extent of this change, not its severity.
+      modules_affected: [] # Name modules created, updated, deleted, or otherwise affected.
+      new_entities: [] # Name new public namespaces, modules, and classes.
+      public_api_changes: [] # Identify public interfaces added, changed, or removed.
       lines_added: null
       lines_removed: null
       files_changed: null
-      modules_changed: null
-      symbols_changed: null
-      direct_dependents_affected: null
-      indirect_dependents_affected: null
-      propagation_depth: null
+      methods_changed: null # Count distinct functions or methods added, changed, or removed.
+      direct_dependents_affected: null # Count unmodified symbols directly affected.
+      indirect_dependents_affected: null # Count unmodified symbols transitively affected, excluding direct dependents.
+      propagation_depth: null # Maximum confirmed affected dependency distance.
+      # Deduplicate counts within each change. Count confirmed effects, not mere reachability.
+      # Use null when a measurement is unknown; use zero for verified absence.

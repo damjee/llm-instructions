@@ -20,12 +20,12 @@ Follow repository PR requirements. Use [PR_TEMPLATE.md](./PR_TEMPLATE.md) where 
 ## Procedure
 
 1. Read the diff against its intended base, linked issues, requirements, commit history, relevant checks, and repository metadata. Create a YAML working copy of [PR_ANALYSIS_TEMPLATE.yaml](./PR_ANALYSIS_TEMPLATE.yaml).
-2. Fill Why: extract each motivation, its desired outcome, and its sources.
-3. Fill What: inventory the entire diff before interpreting it.
-4. Fill How: describe every What entry, then classify all entries using Core Change Identification (CCI).
-5. Complete Why: iterate through How in inventory order and justify each entry using the same ID. Link the motivations or other changes that necessitate it.
-6. Fill Impact using Change Impact Analysis (CIA): trace dependencies from changed symbols, record concrete downstream effects, identify interface, dependency, and compatibility changes, then deduplicate and calculate metrics. Record the limits of the analysis; do not assign impact severity.
-7. Write Description of Change and Reason for Change from the analysis. Use core changes to establish the description; include supporting changes and impact when material to review. Exclude incidental details unless relevant to a review decision.
+2. Fill `motivation`: extract each problem, desired outcome, and origin.
+3. Fill `changes[].change`: summarize every distinct code change before interpreting it. Cover the entire diff without reproducing it.
+4. Fill `changes[].method.description_of_change` for every change. Then use Core Change Identification (CCI) to classify each method as core (directly implements the motivation), supporting (enables or verifies a core change), or incidental (does not materially contribute to the motivation).
+5. Fill `changes[].justification` for every change in inventory order.
+6. Fill `changes[].impact` using Change Impact Analysis (CIA). Trace direct and transitive dependents in the base and head, inspect the concrete effects, stop tracing where the effect no longer propagates, and deduplicate and calculate metrics within each change. Do not assign severity.
+7. Write Description of Change and Reason for Change from the completed artifact. Use core changes to establish the description; include supporting changes and impact when material to review. Exclude incidental details unless relevant to a review decision. Synthesize overall impact from the change entries without double-counting shared effects or summing non-additive metrics.
 8. Derive Summary from the description and reason, then write the title and metadata.
 9. Apply Chain of Density to the final PR: identify missing material facts, replace vague or redundant wording with those facts without increasing length, and repeat while clarity improves. Preserve specific technical facts and necessary context; do not compress at the expense of accuracy or readability. Use the required repository layout or the default PR template.
 
