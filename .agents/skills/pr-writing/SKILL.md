@@ -19,13 +19,20 @@ Follow repository PR requirements. Use [PR_TEMPLATE.md](./PR_TEMPLATE.md) where 
 
 ## Procedure
 
-1. Read the diff against its intended base, linked issues, requirements, commit history, relevant checks, and repository metadata. Create a YAML working copy of [PR_ANALYSIS_TEMPLATE.yaml](./PR_ANALYSIS_TEMPLATE.yaml).
-2. Fill `motivation`: extract each problem, desired outcome, and origin.
-3. Fill `changes[].change`: summarize every distinct code change before interpreting it. Cover the entire diff without reproducing it.
-4. Fill `changes[].method.description_of_change` for every change. Then use Core Change Identification (CCI) to classify each method as core (directly implements the motivation), supporting (enables or verifies a core change), or incidental (does not materially contribute to the motivation).
-5. Fill `changes[].justification` for every change in inventory order.
-6. Fill `changes[].impact` using Change Impact Analysis (CIA). Trace direct and transitive dependents in the base and head, inspect the concrete effects, stop tracing where the effect no longer propagates, and deduplicate and calculate metrics within each change. Do not assign severity.
-7. Write Description of Change and Reason for Change from the completed artifact. Use core changes to establish the description; include supporting changes and impact when material to review. Exclude incidental details unless relevant to a review decision. Synthesize overall impact from the change entries without double-counting shared effects or summing non-additive metrics.
+For PR descriptions, create a working copy of [PR_ANALYSIS_TEMPLATE.yaml](./PR_ANALYSIS_TEMPLATE.yaml). Follow its field instructions and preserve its structure. Read the diff against its intended base, linked issues, requirements, commit history, relevant checks, and repository metadata. Complete and save each analysis pass before starting the next.
+
+### Analysis
+
+1. **Why (motivation):** Fill `motivation` with the problems or requirements, desired outcomes, and their origins.
+2. **What and Where:** Populate `changes[].change` for the entire diff. Identify what code changed and where, without describing how it works, why it changed, or testing and validation. Summarize the diff rather than reproduce it.
+3. **How:** Iterate through the changes and fill every `method.description_of_change` with the functional difference from the previous implementation.
+4. **Core Change Identification (CCI):** After completing all descriptions, classify each change in `method.classification` as core (directly implements a motivation), supporting (enables or verifies a core change), or incidental (does not materially contribute to a motivation).
+5. **Why (justification):** Iterate through every change in inventory order and fill its `justification`. Explain why the implementation described in How was chosen, including known constraints, tradeoffs, and rejected alternatives. Do not invent rationale.
+6. **Impact — Change Impact Analysis (CIA):** For each change, trace direct and transitive dependents in the base and head. Determine which dependents are affected and stop tracing where the effect no longer propagates. Deduplicate affected dependents within the change; count direct and indirect dependents separately and list affected downstream modules in `impact`. Do not count mere dependency reachability as impact, duplicate diff metrics, or assign severity. Record unknown measurements as null.
+
+### PR writing
+
+7. Write Description of Change and Reason for Change from the completed artifact. Use core changes to establish the description; include supporting changes and impact when material to review. Exclude incidental details unless relevant to a review decision. Synthesize overall impact qualitatively; do not sum overlapping per-change counts.
 8. Derive Summary from the description and reason, then write the title and metadata.
 9. Apply Chain of Density to the final PR: identify missing material facts, replace vague or redundant wording with those facts without increasing length, and repeat while clarity improves. Preserve specific technical facts and necessary context; do not compress at the expense of accuracy or readability. Use the required repository layout or the default PR template.
 
