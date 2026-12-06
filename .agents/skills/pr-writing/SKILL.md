@@ -5,31 +5,24 @@ description: Write or revise pull request titles, descriptions, and review comme
 
 # Pull Request Writing
 
-## Overview
+## PR requirements
 
-Follow repository PR requirements. Use [PR_TEMPLATE.md](./PR_TEMPLATE.md) where the repository leaves the layout open. Write a concise title, summary, description of change, and reason for change. Use the repository's domain terms and metadata to classify the work.
-
-## Method
-
-1. Read the diff against its intended base, the linked issues, and the check results. Inspect history for bug fixes.
-2. Use the repository's required layout first; use the sidecar for unspecified sections. Replace placeholders and omit empty optional fields. Use the guidance under Contents even when the repository uses different headings.
-3. Put proof where it supports a claim. For material checks, state what passed, failed, is pending, or was not run, and what it covers. Add a separate section only if the reviewer needs a distinct action or the repository requires it. Check boxes only with evidence.
+- Follow repository PR requirements first. Use [PR_TEMPLATE.md](./PR_TEMPLATE.md) where the repository leaves the layout open. Apply the content guidance even when the repository uses different headings.
+- Read the diff against its intended base, linked issues, and relevant check results. Inspect history for regressions.
+- Replace placeholders and omit empty optional fields.
+- Include evidence or caveats only when they inform a concrete review decision or the repository requires them. Omit routine passing checks and generic verification or rollback sections. Check boxes only with evidence.
+- Do not repeat information across sections, enumerate individual edits, or invent intent.
 
 ## Contents
 
-- **Title:** Name the main change in a short imperative phrase at the affected layer: “Prevent duplicate import emails,” not “Update import logic.”
-- **Topic:** Name the subsystem or kind of work in a few domain words. Use a repository prefix or one metadata line only when it adds information.
-- **Summary:** In one or two sentences, explain what the PR changes and why it matters. Give enough context to understand the change without reading the diff. Leave implementation detail and approach tradeoffs to the later sections.
-  - **New feature:** Say who can do what now and what need it meets.
-  - **Bug fix:** Say when or where it fails, what causes it if known, and how the change fixes it. For a regression, link the verified introducing commit. If unknown, give the earliest confirmed bad revision or known trigger and say what is unverified.
-  - **Other change:** Name the affected component or workflow, what changes for it, and the objective. Say if external behavior stays the same when that distinction matters.
-- **Description of Change:** State facts a reviewer can verify in the diff, checks, or observed behavior. Cover the relevant details:
-  - **What:** Name the behavior, interface, or state that changed. Give before and after when behavior changes.
-  - **How:** Name the rule, mechanism, or data flow the change uses.
-  - **When:** State the trigger, condition, or point in the workflow where it applies.
-  - **Where:** Name the affected component, layer, or surface. Don't list files as a substitute.
-  - Put **why**, opinions, and judgments about the approach in **Motivation**, not here.
-- **Reason for Change:** Say why the work is needed: fix a bug, meet a requirement, or achieve a stated objective. If the choice of approach matters, explain the tradeoff using evidence. Don't repeat the summary or invent intent.
+- **Title:** Name the main change in a short imperative phrase at the affected layer.
+- **Topic:** Name the subsystem or kind of work in a few domain words. Use an existing label or repository prefix when useful; avoid redundant classification.
+- **Summary:** In one or two sentences, lead with the affected component and what the PR adds, fixes, or changes. Then state why it matters. Make the nature of the change explicit rather than leaving it to the title or the user benefit.
+  - **New feature:** Name the capability added to the component and the need it meets.
+  - **Bug fix:** State the failure trigger, known cause, and fix. For a regression, link the verified introducing commit. If it cannot be verified, give the earliest confirmed bad revision or known trigger and state what is unknown.
+  - **Other change:** Name the affected component and what changes in it. State whether external behavior is unchanged when that distinction matters.
+- **Description of Change:** Lead with the changed rule, interface, mechanism, or data flow. Describe what changed, how it works, when it applies, and where it takes effect, as relevant. Use a brief before/after contrast only when it clarifies the implementation. Do not lead with historical behavior or list files in place of describing the change. Reserve reasons and approach judgments for Motivation.
+- **Motivation:** State the actual reason for the change and, when relevant, why this approach was chosen. Do not repeat the failure narrative or implementation. Do not invent benefits or intent.
 
 ## Metadata
 
