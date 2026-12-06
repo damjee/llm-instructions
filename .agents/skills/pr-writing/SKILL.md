@@ -9,7 +9,7 @@ description: Write or revise pull request titles, descriptions, and review comme
 
 Follow repository PR requirements. Use [PR_TEMPLATE.md](./PR_TEMPLATE.md) where the repository leaves the layout open. Write a concise title, summary, description of change, and reason for change. Use the repository's domain terms and metadata to classify the work.
 
-## PR requirements
+## Requirements
 
 - Apply the content guidance even when the repository uses different headings.
 - Read the diff against its intended base, linked issues, and relevant check results. Inspect history for regressions.
