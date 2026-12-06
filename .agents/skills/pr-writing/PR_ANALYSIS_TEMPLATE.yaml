@@ -1,0 +1,63 @@
+# PR analysis working artifact.
+# Replace null placeholders; use empty lists for sections with no applicable entries.
+# Preserve matching What and How IDs.
+
+why:
+  # Identify the problem, requirement, or objective motivating the PR.
+  # Cite the relevant issue, specification, request, or commit.
+  reason_for_change:
+    - reason: null
+      sources: []
+      # For regressions, record the trigger, known cause, and verified introducing commit.
+      # If introduction is unverified, record the earliest confirmed bad revision
+      # or known trigger and what remains unknown. Omit regression for other changes.
+      regression:
+        trigger: null
+        cause: null
+        introducing_commit: null
+        earliest_confirmed_bad_revision: null
+        unknown: []
+
+  # Explain why specific implementation choices were made.
+  # Cite the rationale and reference the corresponding How entries.
+  # Record material constraints or rejected alternatives when documented.
+  # Distinguish documented intent from inference; do not invent missing reasons.
+  implementation_choices:
+    - change_ids: []
+      reason: null
+      basis: null # documented | inferred | unknown
+      sources: []
+      constraints: []
+      rejected_alternatives: []
+
+# Inventory every changed line, including deleted lines and test code.
+# Group contiguous changed lines within the same code element.
+# Describe only what was edited and where, not functionality, motivation,
+# testing results, validation, or meta disclosures.
+what:
+  - id: W1
+    path: null
+    symbol: null
+    base_lines: [] # exact changed line ranges; empty for additions
+    head_lines: [] # exact changed line ranges; empty for deletions
+    change: null # code added, removed, or modified
+
+# Describe the functional or structural difference from the previous implementation.
+# Write exactly one entry per What ID; do not omit incidental changes.
+# After describing every entry, classify each using Core Change Identification:
+# core: directly implements the reason for the change.
+# supporting: enables, integrates, adapts, or verifies a core change.
+# incidental: does not materially contribute to the reason for the change.
+how:
+  - id: W1
+    change: null
+    classification: null # core | supporting | incidental
+
+# Determine the blast radius from What and How. Trace affected modules, callers,
+# dependencies, interfaces, data flows, and behavior beyond the edited lines.
+# Identify changed or preserved contracts when relevant. Reference How IDs.
+# Do not speculate about benefits or claim unverified effects as facts.
+impact:
+  - change_ids: []
+    affected: null
+    effect: null

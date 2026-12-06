@@ -19,7 +19,7 @@ Follow repository PR requirements. Use [PR_TEMPLATE.md](./PR_TEMPLATE.md) where 
 
 ## Procedure
 
-1. Read the diff against its intended base, linked issues, requirements, commit history, relevant checks, and repository metadata. Create a working copy of [PR_ANALYSIS_TEMPLATE.md](./PR_ANALYSIS_TEMPLATE.md).
+1. Read the diff against its intended base, linked issues, requirements, commit history, relevant checks, and repository metadata. Create a YAML working copy of [PR_ANALYSIS_TEMPLATE.yaml](./PR_ANALYSIS_TEMPLATE.yaml).
 2. Fill Why: reason for the change.
 3. Fill What: inventory the entire diff before interpreting it.
 4. Fill How: describe each inventory entry, then classify all entries using Core Change Identification.
