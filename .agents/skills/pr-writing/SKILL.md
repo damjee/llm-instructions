@@ -29,7 +29,7 @@ Follow repository PR requirements. Use [PR_TEMPLATE.md](./PR_TEMPLATE.md) where 
   - **When:** State the trigger, condition, or point in the workflow where it applies.
   - **Where:** Name the affected component, layer, or surface. Don't list files as a substitute.
   - Put **why**, opinions, and judgments about the approach in **Motivation**, not here.
-- **Reason for Change:** Say why the work is needed: fix a bug, meet a requirement, or achieve a stated objective. Under **Motivation**, give that reason and, if the approach matters, the supported tradeoff. Use one section, not two. Don't repeat the summary or invent intent.
+- **Reason for Change:** Say why the work is needed: fix a bug, meet a requirement, or achieve a stated objective. If the choice of approach matters, explain the tradeoff using evidence. Don't repeat the summary or invent intent.
 
 ## Metadata
 
