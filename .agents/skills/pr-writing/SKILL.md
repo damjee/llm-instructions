@@ -42,16 +42,20 @@ Follow repository PR requirements. Use [PR_TEMPLATE.md](./PR_TEMPLATE.md) where 
 
 When asked for review feedback, write `label (decoration): subject`. The subject states the finding, not just the topic. Add only what the label requires; give the code location unless the comment is already inline.
 
-| Label or decoration | What to include or what it means |
-| --- | --- |
-| `issue` | Expected behavior or constraint, actual behavior, and consequence. |
-| `suggestion` | Proposed improvement and why it is better. |
-| `question` | What is uncertain and what would resolve it. |
-| `nitpick` | A minor preference and the requested edit. |
-| `todo` | A small necessary change and what must be done. |
-| `praise` | The specific choice that works well and why. |
-| `note` | Relevant information that needs no action. |
-| `blocking` (decoration) | Must be resolved before merge. |
-| `non-blocking` (decoration) | Does not have to be resolved before merge. |
+**Labels**
 
-Use `if-minor` for a request worth doing only if the fix is small, and only where the repository uses it. Certainty is separate from severity: an unverified concern is a question, not an established issue.
+- `issue`: Expected behavior or constraint, actual behavior, and consequence.
+- `suggestion`: Proposed improvement and why it is better.
+- `question`: What is uncertain and what would resolve it.
+- `nitpick`: A minor preference and the requested edit.
+- `todo`: A small necessary change and what must be done.
+- `praise`: The specific choice that works well and why.
+- `note`: Relevant information that needs no action.
+
+**Decorations**
+
+- `blocking`: Must be resolved before merge.
+- `non-blocking`: Does not have to be resolved before merge.
+- `if-minor`: Worth doing only if the fix is small. Use only where the repository uses it.
+
+Certainty is separate from severity: an unverified concern is a question, not an established issue.
