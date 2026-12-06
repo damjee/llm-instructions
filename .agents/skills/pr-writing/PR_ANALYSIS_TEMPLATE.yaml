@@ -1,17 +1,19 @@
+# Use null when a measurement is unknown; use zero for verified absence.
+
 motivation:
   - problem: null # Describe the problem or requirement this PR addresses.
     desired_outcome: null # State the intended outcome if the change succeeds.
 
-    origin: # List exact references that initiated the work. Omit unused categories.
+    origin: # List exact references that initiated the work. Omit unused categories. Add categories only when no alternatives exist and there is a compelling finite link.
       issues: []
       pull_requests: []
       commits: []
       specifications: []
       requests: []
 
-    regression: # Include when addressing a regression. Record only known facts.
-      trigger: null
-      cause: null
+    regression: # Include when addressing a regression. Record only known facts. Omit unused/null categories.
+      trigger: null # If known and linkable
+      cause: null # If known and linkable
       introducing_commit: null # Link the verified introducing commit.
       earliest_confirmed_bad_revision: null # Use when introduction is unverified.
 
@@ -24,20 +26,11 @@ changes: # One entry per distinct code change.
 
     justification:
       reason_for_change: null # Explain why this implementation choice was made. Distinguish known reasons from inference; do not invent intent.
-      constraints: []
-      tradeoffs: []
-      rejected_alternatives: []
+      constraints: [] # List what limited solution selection
+      tradeoffs: [] # List any compromised accepted with this solution
+      rejected_alternatives: [] # Concisely list any alternate solutions that were not used
 
     impact: # Use CIA to measure the extent of this change, not its severity.
-      modules_affected: [] # Name modules created, updated, deleted, or otherwise affected.
-      new_entities: [] # Name new public namespaces, modules, and classes.
-      public_api_changes: [] # Identify public interfaces added, changed, or removed.
-      lines_added: null
-      lines_removed: null
-      files_changed: null
-      methods_changed: null # Count distinct functions or methods added, changed, or removed.
-      direct_dependents_affected: null # Count unmodified symbols directly affected.
-      indirect_dependents_affected: null # Count unmodified symbols transitively affected, excluding direct dependents.
-      propagation_depth: null # Maximum confirmed affected dependency distance.
-      # Deduplicate counts within each change. Count confirmed effects, not mere reachability.
-      # Use null when a measurement is unknown; use zero for verified absence.
+      direct_dependents_affected: null
+      indirect_dependents_affected: null
+      downstream_modules_affected: []
