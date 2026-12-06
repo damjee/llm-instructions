@@ -5,9 +5,9 @@ description: Write or revise pull request titles, descriptions, and review comme
 
 # Pull Request Writing
 
-## Overview
+## Philosphy
 
-Follow repository PR requirements. Use [PR_TEMPLATE.md](./PR_TEMPLATE.md) where the repository leaves the layout open. Write a concise title, summary, description of change, and reason for change. Use the repository's domain terms and metadata to classify the work.
+A well written PR clearly differiates and summerizes the objectionable facts about the change from the motivation for the change in a way a reader can quickly read and understand.
 
 ## Requirements
 
