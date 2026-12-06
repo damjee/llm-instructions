@@ -42,7 +42,7 @@ Follow repository PR requirements. Use [PR_TEMPLATE.md](./PR_TEMPLATE.md) where 
 
 When asked for review feedback, write `label (decoration): subject`. The subject states the finding, not just the topic. Add only what the label requires; give the code location unless the comment is already inline.
 
-| Label | Required content |
+| Label or decoration | What to include or what it means |
 | --- | --- |
 | `issue` | Expected behavior or constraint, actual behavior, and consequence. |
 | `suggestion` | Proposed improvement and why it is better. |
@@ -51,5 +51,7 @@ When asked for review feedback, write `label (decoration): subject`. The subject
 | `todo` | A small necessary change and what must be done. |
 | `praise` | The specific choice that works well and why. |
 | `note` | Relevant information that needs no action. |
+| `blocking` (decoration) | Must be resolved before merge. |
+| `non-blocking` (decoration) | Does not have to be resolved before merge. |
 
-Use `blocking` when resolution is required before merge and `non-blocking` when it is not. Use `if-minor` for a request worth doing only if the fix is small, and only where the repository uses it. Certainty is separate from severity: an unverified concern is a question, not an established issue.
+Use `if-minor` for a request worth doing only if the fix is small, and only where the repository uses it. Certainty is separate from severity: an unverified concern is a question, not an established issue.
