@@ -15,7 +15,20 @@ Follow repository PR requirements. Use [PR_TEMPLATE.md](./PR_TEMPLATE.md) where 
 - Read the diff against its intended base, linked issues, and relevant check results. Inspect history for regressions.
 - Replace placeholders and omit empty optional fields.
 - Include evidence or caveats only when they inform a concrete review decision or the repository requires them. Omit routine passing checks and generic verification or rollback sections. Check boxes only with evidence.
-- Do not repeat information across sections, enumerate individual edits, or invent intent.
+- In the final PR, do not repeat information across sections or enumerate individual edits. Do not invent intent.
+
+## Procedure
+
+1. Read the diff against its intended base, linked issues, requirements, commit history, relevant checks, and repository metadata. Create a working copy of [PR_ANALYSIS_TEMPLATE.md](./PR_ANALYSIS_TEMPLATE.md).
+2. Fill Why: reason for the change.
+3. Fill What: inventory the entire diff before interpreting it.
+4. Fill How: describe each inventory entry, then classify all entries using Core Change Identification.
+5. Complete Why: reasons for implementation choices. Fill Impact using the completed What and How.
+6. Write Description of Change and Reason for Change from the analysis. Use core changes to establish the description; include supporting changes and impact when material to review. Exclude incidental details unless relevant to a review decision.
+7. Derive Summary from the description and reason, then write the title and metadata.
+8. Apply Chain of Density to the final PR: identify missing material facts, replace vague or redundant wording with those facts without increasing length, and repeat while clarity improves. Preserve specific technical facts and necessary context; do not compress at the expense of accuracy or readability. Use the required repository layout or the default PR template.
+
+Keep the analysis as a separate working artifact; do not include it in the PR or commit it with the code.
 
 ## Contents
 
