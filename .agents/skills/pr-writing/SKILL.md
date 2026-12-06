@@ -5,9 +5,9 @@ description: Write or revise pull request titles, descriptions, and review comme
 
 # Pull Request Writing
 
-## Philosphy
+## Philosophy
 
-A well written PR clearly differiates and summerizes the objectionable facts about the change from the motivation for the change in a way a reader can quickly read and understand.
+A well-written PR clearly and concisely describes the change while explicitly distinguishing between objective facts, motivation, and justification. The PR should minimize cognitive load by providing only the context necessary to understand and evaluate the change.
 
 ## Requirements
 
