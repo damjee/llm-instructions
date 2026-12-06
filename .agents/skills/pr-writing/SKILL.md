@@ -7,7 +7,7 @@ description: Write or revise pull request titles, descriptions, and review comme
 
 ## Overview
 
-Use repository specific guidelines, layouts, and requirements when they exist. Write PRs with concise high impact word choice. Use the template [PR_TEMPLATE.md](./PR_TEMPLATE.md) when no other standards exist. When standards are vague default to a layout as close as possible to the template. Ensure that the PR has a clear title, summary, description of change, and reason for change documentation. Use domain tags, descriptions, and domain language to increase clarity without adding excessive verbiage.
+Follow repository PR requirements. Use [PR_TEMPLATE.md](./PR_TEMPLATE.md) where the repository leaves the layout open. Write a concise title, summary, description of change, and reason for change. Use the repository's domain terms and metadata to classify the work.
 
 ## PR requirements
 
@@ -26,7 +26,8 @@ Use repository specific guidelines, layouts, and requirements when they exist. W
   - **Bug fix:** State the failure trigger, known cause, and fix. For a regression, link the verified introducing commit. If it cannot be verified, give the earliest confirmed bad revision or known trigger and state what is unknown.
   - **Other change:** Name the affected component and what changes in it. State whether external behavior is unchanged when that distinction matters.
 - **Description of Change:** Lead with the changed rule, interface, mechanism, or data flow. Describe what changed, how it works, when it applies, and where it takes effect, as relevant. Use a brief before/after contrast only when it clarifies the implementation. Do not lead with historical behavior or list files in place of describing the change. Reserve reasons and approach judgments for Motivation.
-- **Motivation (optional):** Include only when the actual reason for the change or the choice of approach adds material context beyond the Summary. Omit the section otherwise, unless the repository requires it. Do not repeat the failure narrative or implementation, or invent benefits or intent.
+- **Reason for Change:** Say why the work is needed: fix a bug, meet a requirement, or achieve a stated objective. If the choice of approach matters, explain the tradeoff using evidence. Don't repeat the summary or invent intent.
+  - Omit the Motivation section if it adds no context beyond the Summary, unless the repository requires it.
 
 ## Metadata
 
