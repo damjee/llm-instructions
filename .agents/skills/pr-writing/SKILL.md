@@ -21,20 +21,22 @@ The artifact should be concise and private. Do not expose artifact to the user. 
 
 Populate each field of `motivation` using only verified facts and explicitly stated intent. Do not speculate, infer motivation from the implementation, or include implementation justification. Leave unknown fields unpopulated.
 
-### 3. Populate Changes
+### 3. Fill Changes Section
 
-Perform each pass independently across all applicable entries.
+Using the diff, name each distinct code change in `changes[].change`. Populate only the `change` field for each entry. Complete the inventory before proceeding.
 
-1. **What/Where:** Inventory distinct code changes.
-2. **How:** Describe functional changes.
-3. **CCI:** Classify changes relative to motivation.
-4. **Why:** Establish implementation justification.
-5. **CIA:** Determine downstream impact.
+### 4. Fill Method and Justification
 
-### 4. Write PR
+Analyze one change at a time. Populate `method` and `justification` before proceeding to the next change. Use Core Change Identification (CCI) to classify each change relative to motivation.
+
+### 5. Analyze Impact
+
+Perform Change Impact Analysis (CIA) one change at a time. Trace direct and indirect dependents and populate `impact` from confirmed downstream effects before proceeding to the next change.
+
+### 6. Write PR
 
 Follow repository PR requirements or [PR_TEMPLATE.md](./PR_TEMPLATE.md). Synthesize the description and reason for change before deriving the summary, title, and metadata.
 
-### 5. Refine PR
+### 7. Refine PR
 
 Apply Chain of Density while preserving factual accuracy and readability.
