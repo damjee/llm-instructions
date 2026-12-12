@@ -11,7 +11,7 @@ A well-written PR clearly and concisely describes the change while explicitly di
 
 ## Procedure
 
-Artifact should be concise and private. Do not expose artifact to the user. Save artifact after each edit; dispose of artifact on skill completion.
+The artifact should be concise and private. Do not expose artifact to the user. Save the artifact after each edit; dispose of artifact on skill completion.
 
 ### 1. Create Artifact
 
