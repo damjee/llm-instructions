@@ -17,21 +17,24 @@ The artifact should be concise and private. Do not expose artifact to the user. 
 
 - Use **[PR Analysis Artifact](./PR_ANALYSIS_TEMPLATE.yaml):** Scaffold only.
 
-### 2. Populate Artifact
+### 2. Fill Motivation Section
+
+Populate each field of `motivation` using only verified facts and explicitly stated intent. Do not speculate, infer motivation from the implementation, or include implementation justification. Leave unknown fields unpopulated.
+
+### 3. Populate Changes
 
 Perform each pass independently across all applicable entries.
 
-1. **Motivation:** Identify the problems, desired outcomes, and origins.
-2. **What/Where:** Inventory distinct code changes.
-3. **How:** Describe functional changes.
-4. **CCI:** Classify changes relative to motivation.
-5. **Why:** Establish implementation justification.
-6. **CIA:** Determine downstream impact.
+1. **What/Where:** Inventory distinct code changes.
+2. **How:** Describe functional changes.
+3. **CCI:** Classify changes relative to motivation.
+4. **Why:** Establish implementation justification.
+5. **CIA:** Determine downstream impact.
 
-### 3. Write PR
+### 4. Write PR
 
 Follow repository PR requirements or [PR_TEMPLATE.md](./PR_TEMPLATE.md). Synthesize the description and reason for change before deriving the summary, title, and metadata.
 
-### 4. Refine PR
+### 5. Refine PR
 
 Apply Chain of Density while preserving factual accuracy and readability.
