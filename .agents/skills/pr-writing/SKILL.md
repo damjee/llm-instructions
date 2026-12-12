@@ -15,7 +15,7 @@ The artifact should be concise and private. Do not expose artifact to the user. 
 
 ### 1. Create Artifact
 
-- **[PR Analysis Artifact](./PR_ANALYSIS_TEMPLATE.yaml):** Datasheet for documenting PR information.
+- Use **[PR Analysis Artifact](./PR_ANALYSIS_TEMPLATE.yaml):** Scaffold only.
 
 ### 2. Populate Artifact
 
