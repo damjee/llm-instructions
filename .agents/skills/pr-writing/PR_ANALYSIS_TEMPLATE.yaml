@@ -18,7 +18,11 @@ motivation:
       earliest_confirmed_bad_revision: null # Use when introduction is unverified.
 
 changes: # One entry per distinct code change.
-  - change: null # Precisely summarize what code changed and where, without how or why. Do not reproduce the diff or line ranges.
+  - change: null # Describe what changed and where, without how or why. Do not reproduce the diff or line ranges.
+    # Action–Object–Location (AOL): Use one of these sentence forms.
+    # Addition: Add [object] to [location].
+    # Removal: Remove [object] from [location].
+    # Modification: Change [object] from [previous state] to [new state] in [location].
 
     method:
       description_of_change: null # Concisely explain how the functionality differs from before in human-readable language.

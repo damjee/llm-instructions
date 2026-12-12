@@ -23,7 +23,7 @@ Populate each field of `motivation` using only verified facts and explicitly sta
 
 ### 3. Fill Changes Section
 
-Using the diff, name each distinct code change in `changes[].change`. Populate only the `change` field for each entry. Complete the inventory before proceeding.
+Using the diff, describe each distinct code change in `changes[].change` using the artifact's sentence templates. Populate only the `change` field for each entry. Complete the inventory before proceeding.
 
 ### 4. Fill Method and Justification
 
