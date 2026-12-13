@@ -23,7 +23,7 @@ CIA measures the extent of a change by tracing its effects on downstream depende
 
 - **Direct Dependents:** Affected modules that directly depend on the changed code.
 - **Indirect Dependents:** Affected modules that depend on the changed code transitively.
-- **Downstream Modules:** Count of all affected direct and indirect dependent modules, without duplicates.
+- **Downstream Modules:** Count of all direct and indirect dependants, without duplicates.
 
 ### Chain of Density
 
