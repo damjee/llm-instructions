@@ -1,7 +1,7 @@
 # Use null when a measurement is unknown; use zero for verified absence.
 
 motivation:
-  - problem: null # Describe the problem or requirement this PR addresses. List each problem individually if multiple problems there should be multiple problem blocks.
+  - problem: null # Describe the problem or requirement this PR addresses. List each problem individually. Multiple problems require multiple problem blocks.
     desired_outcome: null # State the intended outcome if the change succeeds.
 
     origin: # List exact references that initiated the work. Omit unused categories. Add categories only when no alternatives exist and there is a compelling finite link.
@@ -17,15 +17,15 @@ motivation:
       introducing_commit: null # Link the verified introducing commit.
       earliest_confirmed_bad_revision: null # Use when introduction is unverified.
 
-changes: # One entry per distinct code change.
-  - change: null # Describe what changed and where, without how or why. Do not reproduce the diff or line ranges.
+changes:
+  - change: null # Describe what changed and where, without how or why. Do not reproduce the diff or line ranges. One entry per distinct code change. Multiple changes require multiple change blocks.
     # Action–Object–Location (AOL): Use one of these sentence forms.
     # Addition: Add [object] to [location].
     # Removal: Remove [object] from [location].
     # Modification: Change [object] from [previous state] to [new state] in [location].
 
     method:
-      description_of_change: null # Concisely explain how the functionality differs from before in human-readable language.
+      description_of_change: null # Concisely explain how the functionality differs due to change in human-readable language.
       classification: null # core | supporting | incidental
 
     justification:
