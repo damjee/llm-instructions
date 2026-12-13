@@ -14,6 +14,9 @@ The LLM or harness selects independent skills by task and language:
 - [GDScript Guidelines](./.agents/skills/gdscript-guidelines/SKILL.md)
 - [AAA Test Design](./.agents/skills/aaa-test-design/SKILL.md)
 - [Behavioral Test Design](./.agents/skills/behavioral-test-design/SKILL.md)
+- [README Writing](./.agents/skills/readme-writing/SKILL.md)
+- [Issue Writing](./.agents/skills/issue-writing/SKILL.md)
+- [Pull Request Writing](./.agents/skills/pr-writing/SKILL.md)
 
 ## Agents
 

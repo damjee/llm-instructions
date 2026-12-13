@@ -1,0 +1,40 @@
+# Use null when a measurement is unknown; use zero for verified absence.
+
+motivation:
+  - problem: null # Describe the problem or requirement this PR addresses. List each problem individually if multiple problems there should be multiple problem blocks.
+    desired_outcome: null # State the intended outcome if the change succeeds.
+
+    origin: # List exact references that initiated the work. Omit unused categories. Add categories only when no alternatives exist and there is a compelling finite link.
+      issues: []
+      pull_requests: []
+      commits: []
+      specifications: []
+      requests: []
+
+    regression: # Include when addressing a regression. Record only known facts. Omit unused/null categories.
+      trigger: null # If known and linkable
+      cause: null # If known and linkable
+      introducing_commit: null # Link the verified introducing commit.
+      earliest_confirmed_bad_revision: null # Use when introduction is unverified.
+
+changes: # One entry per distinct code change.
+  - change: null # Describe what changed and where, without how or why. Do not reproduce the diff or line ranges.
+    # Action–Object–Location (AOL): Use one of these sentence forms.
+    # Addition: Add [object] to [location].
+    # Removal: Remove [object] from [location].
+    # Modification: Change [object] from [previous state] to [new state] in [location].
+
+    method:
+      description_of_change: null # Concisely explain how the functionality differs from before in human-readable language.
+      classification: null # core | supporting | incidental
+
+    justification:
+      reason_for_change: null # Explain why this implementation choice was made. Distinguish known reasons from inference; do not invent intent.
+      constraints: [] # List what limited solution selection
+      tradeoffs: [] # List any compromised accepted with this solution
+      rejected_alternatives: [] # Concisely list any alternate solutions that were not used
+
+    impact: # Use CIA to measure the extent of this change, not its severity.
+      direct_dependents_affected: null
+      indirect_dependents_affected: null
+      downstream_modules_affected: []
