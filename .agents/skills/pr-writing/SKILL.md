@@ -11,23 +11,25 @@ A well-written PR clearly and concisely describes the change while explicitly di
 
 ### Core Change Identification (CCI)
 
-Core Change Identification (CCI) is the process of classifying each change relative to its impact on the primary functionality of the system. Changes are categorized as:
+CCI classifies each change relative to the PR's motivation.
 
-- **Core:** Directly affect the primary functionality of the system.
-- **Supporting:** Support core functionality but are not critical.
-- **Incidental:** Peripheral changes that do not impact core functionality.
+- **Core:** Directly fulfills a motivation.
+- **Supporting:** Enables or verifies a core change.
+- **Incidental:** Does not materially contribute to a motivation.
 
 ### Change Impact Analysis (CIA)
 
-CIA analyzes the impact of a change by tracing its effects on dependencies and downstream modules. Perform CIA by tracing direct and indirect dependents and counting the quantity of affected modules.
+CIA measures the extent of a change by tracing its effects on downstream dependencies. Count affected dependents, not merely reachable dependents. Stop tracing when effects no longer propagate.
 
-- **Direct Dependents:** Modules that directly rely on the changed code.
-- **Indirect Dependents:** Modules that rely on the changed code through other modules.
-- **Downstream Modules:** Modules that consume or call the changed code, either directly or indirectly.
+- **Direct Dependents:** Affected modules that directly depend on the changed code.
+- **Indirect Dependents:** Affected modules that depend on the changed code transitively.
+- **Downstream Modules:** List of all affected direct and indirect dependent modules, without duplicates.
+
+If a module is both a direct and indirect dependent, classify it as direct to avoid double-counting.
 
 ### Chain of Density
 
-Chain of Density is the practice of ensuring that each change is described with sufficient context and rationale, linking motivation, method, justification, and impact. It helps maintain a coherent narrative across the PR, making it easier for reviewers to understand the reasoning behind each change.
+Chain of Density iteratively increases information density by replacing vague or redundant wording with material facts without increasing length. Preserve accuracy, clarity, and readability.
 
 ## Procedure
 
