@@ -25,8 +25,6 @@ CIA measures the extent of a change by tracing its effects on downstream depende
 - **Indirect Dependents:** Affected modules that depend on the changed code transitively.
 - **Downstream Modules:** List of all affected direct and indirect dependent modules, without duplicates.
 
-If a module is both a direct and indirect dependent, classify it as direct to avoid double-counting.
-
 ### Chain of Density
 
 Chain of Density iteratively increases information density by replacing vague or redundant wording with material facts without increasing length. Preserve accuracy, clarity, and readability.
