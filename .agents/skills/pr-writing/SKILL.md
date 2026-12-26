@@ -51,11 +51,11 @@ Perform Change Impact Analysis (CIA) one change at a time. Trace direct and indi
 
 ### 6. Write PR
 
-Follow repository PR requirements or [PR_TEMPLATE.md](./PR_TEMPLATE.md). Synthesize the description and reason for change from the filled PR Analysis Artifact. Derive the summary, title, and metadata from the description and reason for change.
+Follow repository PR requirements or [PR_TEMPLATE.md](./PR_TEMPLATE.md). Synthesize the Description of Change and Motivation from the filled PR Analysis Artifact. Derive the summary and title from the Description of Change and Motivation. Populate metadata from the artifact and repository requirements.
 
 ### 7. Refine PR
 
-Refine the PR using CoD. The PR Analysis Artifact is source and the PR is target.
+Refine each PR section independently using CoD. Use the PR Analysis Artifact as the source and the section being refined as the target.
 
 #### Chain of Density (CoD)
 
