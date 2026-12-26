@@ -55,6 +55,8 @@ Follow repository PR requirements or [PR_TEMPLATE.md](./PR_TEMPLATE.md). Synthes
 
 ### 7. Refine PR
 
+Refine the PR using CoD. The PR Analysis Artifact is source and the PR is target.
+
 #### Chain of Density (CoD)
 
 1. Identify 1–3 salient facts from the source material that are absent from the target text.
