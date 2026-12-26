@@ -55,7 +55,7 @@ Follow repository PR requirements or [PR_TEMPLATE.md](./PR_TEMPLATE.md). Synthes
 
 ### 7. Refine PR
 
-Apply Chain of Density (CoD):
+#### Chain of Density (CoD)
 
 1. Identify 1–3 salient facts from the source material that are absent from the target text.
 2. Rewrite the target text to incorporate those facts without increasing its length.
