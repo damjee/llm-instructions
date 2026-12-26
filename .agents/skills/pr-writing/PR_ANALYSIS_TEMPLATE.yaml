@@ -34,7 +34,7 @@ changes:
       tradeoffs: [] # List any compromises accepted with this solution
       rejected_alternatives: [] # Concisely list any alternate solutions that were not used
 
-    impact: # Use CIA to measure the extent of this change, not its severity.
+    impact: # Use CIA to measure the extent of this change.
       direct_dependents_affected: null #count
       indirect_dependents_affected: null #count
       downstream_modules_affected: null #count
