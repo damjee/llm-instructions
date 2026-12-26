@@ -35,6 +35,6 @@ changes:
       rejected_alternatives: [] # Concisely list any alternate solutions that were not used
 
     impact: # Use CIA to measure the extent of this change, not its severity.
-      direct_dependents_affected: null
-      indirect_dependents_affected: null
-      downstream_modules_affected: []
+      direct_dependents_affected: null #count
+      indirect_dependents_affected: null #count
+      downstream_modules_affected: null #count
