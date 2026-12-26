@@ -44,7 +44,7 @@ The artifact should be concise and private. Do not expose artifact to the user. 
 
 ### 2. Fill Motivation Section
 
-Populate each field of `motivation` using only verified facts and explicitly stated intent. Do not speculate, infer motivation from the implementation, or include implementation justification. Leave unknown fields unpopulated.
+Populate each field of `motivation` using only verified facts and explicitly stated intent. Do not speculate, infer motivation from the implementation, or include implementation justification. Leave unknown fields unpopulated. Use CoD to refine each motivation.
 
 ### 3. Fill Changes Section
 
