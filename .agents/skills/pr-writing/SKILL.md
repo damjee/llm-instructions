@@ -25,9 +25,14 @@ CIA measures the extent of a change by tracing its effects on downstream depende
 - **Indirect Dependents:** Affected modules that depend on the changed code transitively.
 - **Downstream Modules:** Count of all direct and indirect dependants, without duplicates.
 
-### Chain of Density
+### Chain of Density (CoD)
 
-Chain of Density iteratively increases information density by replacing vague or redundant wording with material facts without increasing length. Preserve accuracy, clarity, and readability.
+1. Identify 1–3 salient facts from the source material that are absent from the target text.
+2. Rewrite the target text to incorporate those facts without increasing its length.
+3. Preserve existing material facts through compression, abstraction, and consolidation.
+4. Repeat until no additional salient facts can be incorporated without sacrificing accuracy, clarity, or readability.
+
+Determine the salience of facts based on the purpose of the target text, not the source material alone.
 
 ## Procedure
 
