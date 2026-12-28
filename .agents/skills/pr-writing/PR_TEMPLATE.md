@@ -6,10 +6,17 @@ Title: <Title>
 
 <Summary>
 
+## Motivation for Change
+
+<Motivation for Change>
+
 ## Description of Change
 
-<Description of Change>
+### Core
+<List of core changes>
 
-## Motivation
+### Incidental
+<List of incidental changes>
 
-<Motivation>
+### Supporting
+<List of supporting changes>
