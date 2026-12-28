@@ -17,6 +17,14 @@ CCI classifies each change relative to the PR's motivation.
 - **Supporting:** Enables or verifies a core change.
 - **Incidental:** Does not materially contribute to a motivation.
 
+### Change Impact Analysis (CIA)
+
+CIA measures the extent of a change by tracing its effects on downstream dependencies. Count affected dependents, not merely reachable dependents. Stop tracing when effects no longer propagate.
+
+- **Direct Dependents:** Affected modules that directly depend on the changed code.
+- **Indirect Dependents:** Affected modules that depend on the changed code transitively.
+- **Downstream Modules:** Count of all direct and indirect dependants, without duplicates.
+
 ### Motivation Classification
 
 - **Feature**
@@ -73,14 +81,6 @@ CCI classifies each change relative to the PR's motivation.
   - Tag: `revert`
   - Applicable Verbs: Restore, Reverse
   - Sentence Structure: [Verb] [previous condition or unwanted change].
-
-### Change Impact Analysis (CIA)
-
-CIA measures the extent of a change by tracing its effects on downstream dependencies. Count affected dependents, not merely reachable dependents. Stop tracing when effects no longer propagate.
-
-- **Direct Dependents:** Affected modules that directly depend on the changed code.
-- **Indirect Dependents:** Affected modules that depend on the changed code transitively.
-- **Downstream Modules:** Count of all direct and indirect dependants, without duplicates.
 
 ## Procedure
 
