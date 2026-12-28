@@ -17,6 +17,63 @@ CCI classifies each change relative to the PR's motivation.
 - **Supporting:** Enables or verifies a core change.
 - **Incidental:** Does not materially contribute to a motivation.
 
+### Motivation Classification
+
+- **Feature**
+  - Tag: `feat`
+  - Applicable Verbs: Enable, Provide, Extend
+  - Sentence Structure: [Verb] [stakeholder or capability] [intended benefit].
+
+- **Bug Fix**
+  - Tag: `fix`
+  - Applicable Verbs: Prevent, Restore, Ensure
+  - Sentence Structure: [Verb] [expected condition or undesirable consequence].
+
+- **Performance**
+  - Tag: `perf`
+  - Applicable Verbs: Reduce, Increase, Improve
+  - Sentence Structure: [Verb] [performance attribute] of [operation].
+
+- **Refactoring**
+  - Tag: `refactor`
+  - Applicable Verbs: Simplify, Improve, Decouple
+  - Sentence Structure: [Verb] [maintainability attribute or structural relationship] of [component].
+
+- **Documentation**
+  - Tag: `docs`
+  - Applicable Verbs: Clarify, Explain, Document
+  - Sentence Structure: [Verb] [subject] for [audience].
+
+- **Testing**
+  - Tag: `test`
+  - Applicable Verbs: Verify, Validate, Ensure
+  - Sentence Structure: [Verb] [expected behavior or contract].
+
+- **Build**
+  - Tag: `build`
+  - Applicable Verbs: Enable, Maintain, Ensure
+  - Sentence Structure: [Verb] [build or dependency requirement].
+
+- **Continuous Integration**
+  - Tag: `ci`
+  - Applicable Verbs: Automate, Ensure, Enforce
+  - Sentence Structure: [Verb] [integration requirement].
+
+- **Style**
+  - Tag: `style`
+  - Applicable Verbs: Standardize, Align
+  - Sentence Structure: [Verb] [subject] according to [code style standard].
+
+- **Maintenance**
+  - Tag: `chore`
+  - Applicable Verbs: Maintain, Update, Preserve
+  - Sentence Structure: [Verb] [operational or development requirement].
+
+- **Revert**
+  - Tag: `revert`
+  - Applicable Verbs: Restore, Reverse
+  - Sentence Structure: [Verb] [previous condition or unwanted change].
+
 ### Change Impact Analysis (CIA)
 
 CIA measures the extent of a change by tracing its effects on downstream dependencies. Count affected dependents, not merely reachable dependents. Stop tracing when effects no longer propagate.
