@@ -27,7 +27,7 @@ changes:
     method:
       description_of_change: null # Concisely explain how the functionality differs due to change in human-readable language.
       classification: null # core | supporting | incidental
-      change_types: [] # List types of change from (feat, fix, perf, refactor, docs, test, build, ci, style, chore, revert)
+      change_tags: [] # List types of change from (feat, fix, perf, refactor, docs, test, build, ci, style, chore, revert)
 
     justification:
       reason_for_change: null # Explain why this implementation choice was made. Distinguish known reasons from inference; do not invent intent.
