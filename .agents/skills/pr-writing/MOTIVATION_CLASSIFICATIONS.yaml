@@ -1,0 +1,86 @@
+motivation_classifications:
+  - classification: "Feature"
+    tag: "feat"
+    applicable_verbs:
+      - "Enable"
+      - "Provide"
+      - "Extend"
+    sentence_structure: "[Verb] [stakeholder or capability] [intended benefit]."
+
+  - classification: "Bug Fix"
+    tag: "fix"
+    applicable_verbs:
+      - "Prevent"
+      - "Restore"
+      - "Ensure"
+    sentence_structure: "[Verb] [expected condition or undesirable consequence]."
+
+  - classification: "Performance"
+    tag: "perf"
+    applicable_verbs:
+      - "Reduce"
+      - "Increase"
+      - "Improve"
+    sentence_structure: "[Verb] [performance attribute] of [operation]."
+
+  - classification: "Refactoring"
+    tag: "refactor"
+    applicable_verbs:
+      - "Simplify"
+      - "Improve"
+      - "Decouple"
+    sentence_structure: "[Verb] [maintainability attribute or structural relationship] of [component]."
+
+  - classification: "Documentation"
+    tag: "docs"
+    applicable_verbs:
+      - "Clarify"
+      - "Explain"
+      - "Document"
+    sentence_structure: "[Verb] [subject] for [audience]."
+
+  - classification: "Testing"
+    tag: "test"
+    applicable_verbs:
+      - "Verify"
+      - "Validate"
+      - "Ensure"
+    sentence_structure: "[Verb] [expected behavior or contract]."
+
+  - classification: "Build"
+    tag: "build"
+    applicable_verbs:
+      - "Enable"
+      - "Maintain"
+      - "Ensure"
+    sentence_structure: "[Verb] [build or dependency requirement]."
+
+  - classification: "Continuous Integration"
+    tag: "ci"
+    applicable_verbs:
+      - "Automate"
+      - "Ensure"
+      - "Enforce"
+    sentence_structure: "[Verb] [integration requirement]."
+
+  - classification: "Style"
+    tag: "style"
+    applicable_verbs:
+      - "Standardize"
+      - "Align"
+    sentence_structure: "[Verb] [subject] according to [code style standard]."
+
+  - classification: "Maintenance"
+    tag: "chore"
+    applicable_verbs:
+      - "Maintain"
+      - "Update"
+      - "Preserve"
+    sentence_structure: "[Verb] [operational or development requirement]."
+
+  - classification: "Revert"
+    tag: "revert"
+    applicable_verbs:
+      - "Restore"
+      - "Reverse"
+    sentence_structure: "[Verb] [previous condition or unwanted change]."
