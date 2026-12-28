@@ -25,9 +25,9 @@ CIA measures the extent of a change by tracing its effects on downstream depende
 - **Indirect Dependents:** Affected modules that depend on the changed code transitively.
 - **Downstream Modules:** Count of all direct and indirect dependants, without duplicates.
 
-### Motivation Classification
+### Motivation Tags
 
-See [Motivation Classifications](./MOTIVATION_CLASSIFICATIONS.yaml).
+See [Motivation Tags](./MOTIVATION_TAGS.yaml).
 
 ## Procedure
 
