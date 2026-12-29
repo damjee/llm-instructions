@@ -39,8 +39,7 @@ The artifact should be concise and private. Do not expose artifact to the user. 
 
 ### 2. Fill Motivation Section
 
-Populate each field of `motivation` using only verified facts and explicitly stated intent. Do not speculate, infer motivation from the implementation, or include implementation justification. Leave unknown fields unpopulated.
-
+Populate each field of motivation using only verified facts and explicitly stated intent. Classify each desired outcome using Motivation Tags. Do not speculate, infer motivation from the implementation, or include implementation justification. Leave unknown fields unpopulated.
 ### 3. Fill Changes Section
 
 Using the diff, describe each distinct code change in `changes[].change` using the artifact's sentence templates. Populate only the `change` field for each entry. Complete the inventory before proceeding.
