@@ -25,10 +25,6 @@ CIA measures the extent of a change by tracing its effects on downstream depende
 - **Indirect Dependents:** Affected modules that depend on the changed code transitively.
 - **Downstream Modules:** Count of all direct and indirect dependants, without duplicates.
 
-### Motivation Tags
-
-See [Motivation Tags](./MOTIVATION_TAGS.yaml).
-
 ## Procedure
 
 The artifact should be concise and private. Do not expose artifact to the user. Save the artifact after each edit; dispose of artifact on skill completion.
@@ -39,7 +35,9 @@ The artifact should be concise and private. Do not expose artifact to the user. 
 
 ### 2. Fill Motivation Section
 
-Populate each field of motivation using only verified facts and explicitly stated intent. Classify each desired outcome using Motivation Tags. Do not speculate, infer motivation from the implementation, or include implementation justification. Leave unknown fields unpopulated.
+Populate each field of motivation using only verified facts and explicitly stated intent. Classify each desired outcome using [Motivation Tags](./MOTIVATION_TAGS.yaml). Do not speculate, infer motivation from the implementation, or include implementation justification. Leave unknown fields unpopulated.
+
+See 
 
 ### 3. Fill Changes Section
 
@@ -55,7 +53,17 @@ Perform Change Impact Analysis (CIA) one change at a time. Trace direct and indi
 
 ### 6. Write PR
 
-Follow repository PR requirements or [PR_TEMPLATE.md](./PR_TEMPLATE.md). Synthesize the Description of Change and Motivation from the filled PR Analysis Artifact. Derive the summary and title from the Description of Change and Motivation. Populate metadata from the artifact and repository requirements.
+Follow repository PR requirements or [PR_TEMPLATE.md](./PR_TEMPLATE.md) if no requirements exist. Synthesize the Description of Change and Motivation for Change from the filled PR Analysis Artifact. Derive the summary and title from the Description of Change and Motivation. Populate metadata from the artifact and repository requirements.
+
+#### Description of Change
+
+Use past tense and prefer directly import of each change's `description of change` as a bulleted list order of core > incidental > supporting.
+
+#### Motivation for Change
+
+Prefer bulleted list and writing one bullet point per desired outcome addressed by **core changes**. Use the diff to determine whether the desired outcome was achieved.
+- Achieved: Derive why the desired outcome is important from `problem` and `desired_outcome`. Compose the sentence using the corresponding motivation tag's applicable verbs and achieved sentence structure.
+- Not achieved: Derive the actual outcome from the diff and limiting constraints from the corresponding `justification`. Compose the sentence using the corresponding motivation tag's applicable verbs and not_achieved sentence structure.
 
 ### 7. Refine PR
 
