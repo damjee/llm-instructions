@@ -53,7 +53,7 @@ Perform Change Impact Analysis (CIA) one change at a time. Trace direct and indi
 
 ### 6. Write PR
 
-Follow repository PR requirements or [PR_TEMPLATE.md](./PR_TEMPLATE.md) if no requirements exist. Synthesize the Description of Change and Motivation for Change from the filled PR Analysis Artifact. Derive the summary and title from the Description of Change and Motivation. Populate metadata from the artifact and repository requirements.
+Follow repository PR requirements or [PR_TEMPLATE.md](./PR_TEMPLATE.md) if no requirements exist. Synthesize the *Description of Change* and *Motivation for Change* from the filled PR Analysis Artifact. Derive the summary and title from the *Description of Change* and *Motivation for Change*. Populate metadata from the artifact and repository requirements.
 
 #### Description of Change
 
@@ -62,8 +62,8 @@ Use past tense and prefer directly import of each change's `description of chang
 #### Motivation for Change
 
 Prefer bulleted list and writing one bullet point per desired outcome addressed by **core changes**. Use the diff to determine whether the desired outcome was achieved.
-- Achieved: Derive why the desired outcome is important from `problem` and `desired_outcome`. Compose the sentence using the corresponding motivation tag's applicable verbs and achieved sentence structure.
-- Not achieved: Derive the actual outcome from the diff and limiting constraints from the corresponding `justification`. Compose the sentence using the corresponding motivation tag's applicable verbs and not_achieved sentence structure.
+- **Achieved:** Derive why the desired outcome is important from `problem` and `desired_outcome`. Compose the sentence using the corresponding motivation tag's applicable verbs and achieved sentence structure.
+- **Not achieved:** Derive the actual outcome from the diff and limiting constraints from the corresponding `justification`. Compose the sentence using the corresponding motivation tag's applicable verbs and not_achieved sentence structure.
 
 ### 7. Refine PR
 
