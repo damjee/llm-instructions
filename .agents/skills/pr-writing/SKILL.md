@@ -23,7 +23,7 @@ CIA measures the extent of a change by tracing its effects on downstream depende
 
 - **Direct Dependents:** Affected modules that directly depend on the changed code.
 - **Indirect Dependents:** Affected modules that depend on the changed code transitively.
-- **Downstream Modules:** Count of all direct and indirect dependants, without duplicates.
+- **Downstream Modules:** Count of all direct and indirect dependents, without duplicates.
 
 ## Procedure
 
@@ -51,7 +51,7 @@ Perform Change Impact Analysis (CIA) one change at a time. Trace direct and indi
 
 ### 6. Write PR
 
-Follow repository PR requirements or [PR_TEMPLATE.md](./PR_TEMPLATE.md) if no requirements exist. Synthesize the *Description of Change* and *Motivation for Change* from the filled PR Analysis Artifact. Derive the summary and title from the *Description of Change* and *Motivation for Change*. Populate metadata from the artifact and repository requirements.
+Follow repository PR requirements or [PR_TEMPLATE.md](./PR_TEMPLATE.md) if no requirements exist. Synthesize the *Description of Change*, *Motivation for Change*, and *Limitations* from the filled PR Analysis Artifact. Derive the summary and title from the *Description of Change* and *Motivation for Change*. Populate metadata from the artifact and repository requirements.
 
 #### Description of Change
 
@@ -60,6 +60,10 @@ Prefer past tense and direct import of each change's `description_of_change` as 
 #### Motivation for Change
 
 Write one bullet point per desired outcome addressed by **core changes**. Compose the sentence from `why_this_matters` using the corresponding motivation tag's applicable verbs and sentence structure.
+
+#### Limitations
+
+Write one bullet point per **core change** that did not meet `desired_outcome`. Use the information in the `justification` section to **concisely** explain **WHY** the PR intentionally falls short of the desired outcome.
 
 ### 7. Review and Refine PR
 
