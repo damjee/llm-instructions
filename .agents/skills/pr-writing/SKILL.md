@@ -55,7 +55,7 @@ Follow repository PR requirements or [PR_TEMPLATE.md](./PR_TEMPLATE.md) if no re
 
 #### Description of Change
 
-Prefer past tense and direct import of each change's `description_of_change` as a bulleted list in order of core > incidental > supporting. Include material limitations and their verified constraints in the corresponding change bullet.
+Prefer past tense and direct import of each change's `description_of_change` as a bulleted list in order of core > incidental > supporting.
 
 #### Motivation for Change
 
@@ -63,7 +63,7 @@ Write one bullet point per desired outcome addressed by **core changes**. Compos
 
 #### Limitations
 
-Write one bullet point per **core change** that did not meet `desired_outcome`. Use the information in the `justification` section to **concisely** explain **WHY** the PR intentionally falls short of the desired outcome.
+Write one bullet point per unmet `desired_outcome` addressed by **core changes**. Concisely describe the limitation and explain **WHY** it exists using verified information from `justification`.
 
 ### 7. Review and Refine PR
 
