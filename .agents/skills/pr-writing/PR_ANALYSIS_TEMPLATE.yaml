@@ -33,7 +33,7 @@ changes:
     justification:
       reason_for_change: null # Explain why this implementation choice was made. Distinguish known reasons from inference; do not invent intent.
       constraints: [] # List what limited solution selection
-      tradeoffs: [] # List any compromises accepted with this solution
+      tradeoffs: [] # State the benefit gained or preserved and the corresponding capability sacrificed or restricted by the implementation choice.
       rejected_alternatives: [] # Concisely list any alternate solutions that were not used
 
     impact: # Use CIA to measure the extent of this change.

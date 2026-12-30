@@ -63,7 +63,9 @@ Write one bullet point per desired outcome addressed by **core changes**. Compos
 
 #### Limitations
 
-Write one bullet point per unmet `desired_outcome` addressed by **core changes**. Concisely describe the limitation and explain **WHY** it exists using verified information from `justification`.
+Write one bullet point per unmet `desired_outcome` addressed by **core changes**. Concisely synthesize the constraint, engineering decision, and resulting limitation using the artifact `justification`.
+
+**Structure:** [State the constraint]. [State the engineering decision and its effect on the desired outcome].
 
 ### 7. Review and Refine PR
 
