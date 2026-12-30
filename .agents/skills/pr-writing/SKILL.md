@@ -43,7 +43,11 @@ Using the diff, describe each distinct code change in `changes[].change` using t
 
 ### 4. Fill Method and Justification
 
-Analyze one change at a time. Populate `method` and `justification` before proceeding to the next change. Use Core Change Identification (CCI) to classify each change relative to motivation.
+Analyze one change at a time.
+
+1. Populate `method`. Use Core Change Identification (CCI) to classify the change relative to motivation.
+2. Populate `constraints`, `tradeoffs`, and `rejected_alternatives`.
+3. Derive **WHY** the engineering decision was made from `constraints`, `tradeoffs`, and `rejected_alternatives` and populate `engineering_justification`.
 
 ### 5. Analyze Impact
 

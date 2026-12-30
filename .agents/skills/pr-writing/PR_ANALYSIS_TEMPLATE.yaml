@@ -31,10 +31,12 @@ changes:
       classification: null # core | supporting | incidental
 
     justification:
-      reason_for_change: null # Explain why this implementation choice was made. Distinguish known reasons from inference; do not invent intent.
-      constraints: [] # List what limited solution selection
-      tradeoffs: [] # State the benefit gained or preserved and the corresponding capability sacrificed or restricted by the implementation choice.
-      rejected_alternatives: [] # Concisely list any alternate solutions that were not used
+      constraints: [] # Identify verified requirements or conditions that restrict available solutions.
+      tradeoffs: [] # Describe what the chosen solution gains or preserves and what it sacrifices in exchange.
+      rejected_alternatives:
+        - alternative: null # Concisely describe the alternative engineering solution.
+          reason_for_rejection: null # Concisely explain why the alternative was not selected.
+      engineering_justification: null # Concisely distill why the engineering decision was made from constraints, tradeoffs, and rejected_alternatives.
 
     impact: # Use CIA to measure the extent of this change.
       direct_dependents_affected: null #count
