@@ -36,7 +36,7 @@ changes:
       rejected_alternatives:
         - alternative: null # Concisely describe the alternative engineering solution.
           reason_for_rejection: null # Concisely explain why the alternative was not selected.
-      engineering_justification: null # Concisely distill why the engineering decision was made from constraints, tradeoffs, and rejected_alternatives.
+      engineering_justification: null # Concisely explain WHY the chosen solution is preferable given the constraints, tradeoffs, and rejected alternatives. Assess and justify the decision using artifact information rather than merely restating it.
 
     impact: # Use CIA to measure the extent of this change.
       direct_dependents_affected: null #count
