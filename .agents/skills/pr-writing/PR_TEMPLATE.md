@@ -13,10 +13,17 @@ Title: <Title>
 ## Description of Change
 
 ### Core
+
 <List of core changes>
 
 ### Incidental
+
 <List of incidental changes>
 
 ### Supporting
+
 <List of supporting changes>
+
+## Limitations
+
+<List of limitations>
