@@ -57,7 +57,7 @@ Follow repository PR requirements or [PR_TEMPLATE.md](./PR_TEMPLATE.md) if no re
 
 #### Description of Change
 
-Use past tense and prefer directly import of each change's `description of change` as a bulleted list order of core > incidental > supporting.
+Prefer past tense and direct import of each change's `description of change` as a bulleted list order of core > incidental > supporting.
 
 #### Motivation for Change
 
