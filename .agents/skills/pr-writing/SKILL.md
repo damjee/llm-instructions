@@ -62,8 +62,8 @@ Prefer past tense and direct import of each change's `description of change` as 
 #### Motivation for Change
 
 Prefer bulleted list and writing one bullet point per desired outcome addressed by **core changes**. Use the diff to determine whether the desired outcome was achieved.
-- **Achieved:** Derive why the desired outcome is important from `problem` and `desired_outcome`. Compose the sentence using the corresponding motivation tag's applicable verbs and achieved sentence structure.
-- **Not achieved:** Derive the actual outcome from the diff and limiting constraints from the corresponding `justification`. Compose the sentence using the corresponding motivation tag's applicable verbs and not_achieved sentence structure.
+- **Achieved:** Derive **WHY** the desired outcome is important from `problem` and `desired_outcome`. Compose the sentence using the corresponding motivation tag's applicable verbs and `achieved` sentence structure.
+- **Not achieved:** Derive the actual outcome from the diff and limiting constraints from the corresponding `justification`. Compose the sentence using the corresponding motivation tag's applicable verbs and `not_achieved` sentence structure.
 
 ### 7. Refine PR
 
