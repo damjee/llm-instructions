@@ -65,15 +65,12 @@ Prefer bulleted list and writing one bullet point per desired outcome addressed 
 - **Achieved:** Derive **WHY** the desired outcome is important from `problem` and `desired_outcome`. Compose the sentence using the corresponding motivation tag's applicable verbs and `achieved` sentence structure.
 - **Not achieved:** Derive the actual outcome from the diff and limiting constraints from the corresponding `justification`. Compose the sentence using the corresponding motivation tag's applicable verbs and `not_achieved` sentence structure.
 
-### 7. Refine PR
+### 7. Review and Refine PR
 
-Refine each PR section independently using CoD. Use the PR Analysis Artifact as the source and the section being refined as the target.
+Launch a subagent to independently review the PR against the repository PR requirements, completed PR Analysis Artifact, and diff.
 
-#### Chain of Density (CoD)
+- **Compliance:** Verify adherence to PR requirements.
+- **Grounding:** Verify that claims are supported by the artifact and diff.
+- **Clarity:** Evaluate conciseness, readability, and precision.
 
-1. Identify 1–3 salient facts from the source material that are absent from the target text.
-2. Rewrite the target text to incorporate those facts without increasing its length.
-3. Preserve existing material facts through compression, abstraction, and consolidation.
-4. Repeat until no additional salient facts can be incorporated without sacrificing accuracy, clarity, or readability.
-
-Determine the salience of facts based on the purpose of the target text, not the source material alone.
+Refine the PR based on verified review findings.
