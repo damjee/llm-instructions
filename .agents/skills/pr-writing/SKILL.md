@@ -35,9 +35,7 @@ The artifact should be concise and private. Do not expose artifact to the user. 
 
 ### 2. Fill Motivation Section
 
-Populate each field of motivation using only verified facts and explicitly stated intent. Classify each desired outcome using [Motivation Tags](./MOTIVATION_TAGS.yaml). Do not speculate, infer motivation from the implementation, or include implementation justification. Leave unknown fields unpopulated.
-
-See 
+Populate `problem` and `desired_outcome` using verified facts and explicitly stated intent. Derive **WHY** achieving the desired outcome matters and populate `why_this_matters` with the underlying benefit or consequence. Classify each desired outcome using [Motivation Tags](./MOTIVATION_TAGS.yaml). Leave unknown fields unpopulated.
 
 ### 3. Fill Changes Section
 
@@ -57,13 +55,11 @@ Follow repository PR requirements or [PR_TEMPLATE.md](./PR_TEMPLATE.md) if no re
 
 #### Description of Change
 
-Prefer past tense and direct import of each change's `description of change` as a bulleted list order of core > incidental > supporting.
+Prefer past tense and direct import of each change's `description_of_change` as a bulleted list in order of core > incidental > supporting. Include material limitations and their verified constraints in the corresponding change bullet.
 
 #### Motivation for Change
 
-Prefer bulleted list and writing one bullet point per desired outcome addressed by **core changes**. Use the diff to determine whether the desired outcome was achieved.
-- **Achieved:** Derive **WHY** the desired outcome is important from `problem` and `desired_outcome`. Compose the sentence using the corresponding motivation tag's applicable verbs and `achieved` sentence structure.
-- **Not achieved:** Derive the actual outcome from the diff and limiting constraints from the corresponding `justification`. Compose the sentence using the corresponding motivation tag's applicable verbs and `not_achieved` sentence structure.
+Write one bullet point per desired outcome addressed by **core changes**. Compose the sentence from `why_this_matters` using the corresponding motivation tag's applicable verbs and sentence structure.
 
 ### 7. Review and Refine PR
 

@@ -5,9 +5,7 @@ motivation_tags:
       - "Enable"
       - "Provide"
       - "Extend"
-    sentence_structure:
-      achieved: "[Verb] [stakeholder or capability] [intended benefit]."
-      not_achieved: "[Verb] [stakeholder or capability] [intended benefit]. [Actual capability] is limited by [constraint]."
+    sentence_structure: "[Verb] [stakeholder or capability] [intended benefit]."
 
   - classification: "Bug Fix"
     tag: "fix"
@@ -15,9 +13,7 @@ motivation_tags:
       - "Prevent"
       - "Restore"
       - "Ensure"
-    sentence_structure:
-      achieved: "[Verb] [expected condition or undesirable consequence]."
-      not_achieved: "[Verb] [expected condition or undesirable consequence]. [Actual behavior] persists due to [constraint]."
+    sentence_structure: "[Verb] [expected condition or undesirable consequence]."
 
   - classification: "Performance"
     tag: "perf"
@@ -25,9 +21,7 @@ motivation_tags:
       - "Reduce"
       - "Increase"
       - "Improve"
-    sentence_structure:
-      achieved: "[Verb] [performance attribute] of [operation]."
-      not_achieved: "[Verb] [performance attribute] of [operation]. [Actual performance] is limited by [constraint]."
+    sentence_structure: "[Verb] [performance attribute] of [operation]."
 
   - classification: "Refactoring"
     tag: "refactor"
@@ -35,9 +29,7 @@ motivation_tags:
       - "Simplify"
       - "Improve"
       - "Decouple"
-    sentence_structure:
-      achieved: "[Verb] [maintainability attribute or structural relationship] of [component]."
-      not_achieved: "[Verb] [maintainability attribute or structural relationship] of [component]. [Remaining structural limitation] persists due to [constraint]."
+    sentence_structure: "[Verb] [maintainability attribute or structural relationship] of [component]."
 
   - classification: "Documentation"
     tag: "docs"
@@ -45,9 +37,7 @@ motivation_tags:
       - "Clarify"
       - "Explain"
       - "Document"
-    sentence_structure:
-      achieved: "[Verb] [subject] for [audience]."
-      not_achieved: "[Verb] [subject] for [audience]. [Remaining documentation gap] exists due to [constraint]."
+    sentence_structure: "[Verb] [subject] for [audience]."
 
   - classification: "Testing"
     tag: "test"
@@ -55,9 +45,7 @@ motivation_tags:
       - "Verify"
       - "Validate"
       - "Ensure"
-    sentence_structure:
-      achieved: "[Verb] [expected behavior or contract]."
-      not_achieved: "[Verb] [expected behavior or contract]. [Verification coverage] is limited by [constraint]."
+    sentence_structure: "[Verb] [expected behavior or contract]."
 
   - classification: "Build"
     tag: "build"
@@ -65,9 +53,7 @@ motivation_tags:
       - "Enable"
       - "Maintain"
       - "Ensure"
-    sentence_structure:
-      achieved: "[Verb] [build or dependency requirement]."
-      not_achieved: "[Verb] [build or dependency requirement]. [Remaining build limitation] persists due to [constraint]."
+    sentence_structure: "[Verb] [build or dependency requirement]."
 
   - classification: "Continuous Integration"
     tag: "ci"
@@ -75,18 +61,14 @@ motivation_tags:
       - "Automate"
       - "Ensure"
       - "Enforce"
-    sentence_structure:
-      achieved: "[Verb] [integration requirement]."
-      not_achieved: "[Verb] [integration requirement]. [Automation coverage] is limited by [constraint]."
+    sentence_structure: "[Verb] [integration requirement]."
 
   - classification: "Style"
     tag: "style"
     applicable_verbs:
       - "Standardize"
       - "Align"
-    sentence_structure:
-      achieved: "[Verb] [subject] according to [code style standard]."
-      not_achieved: "[Verb] [subject] according to [code style standard]. [Remaining deviation] persists due to [constraint]."
+    sentence_structure: "[Verb] [subject] according to [code style standard]."
 
   - classification: "Maintenance"
     tag: "chore"
@@ -94,15 +76,11 @@ motivation_tags:
       - "Maintain"
       - "Update"
       - "Preserve"
-    sentence_structure:
-      achieved: "[Verb] [operational or development requirement]."
-      not_achieved: "[Verb] [operational or development requirement]. [Remaining maintenance requirement] is constrained by [constraint]."
+    sentence_structure: "[Verb] [operational or development requirement]."
 
   - classification: "Revert"
     tag: "revert"
     applicable_verbs:
       - "Restore"
       - "Reverse"
-    sentence_structure:
-      achieved: "[Verb] [previous condition or unwanted change]."
-      not_achieved: "[Verb] [previous condition or unwanted change]. [Restoration] is limited by [constraint]."
+    sentence_structure: "[Verb] [previous condition or unwanted change]."
