@@ -67,9 +67,15 @@ Write one bullet point per desired outcome addressed by **core changes**. Compos
 
 #### Limitations
 
-Write one bullet point per unmet `desired_outcome` addressed by **core changes**. Concisely synthesize the constraint, engineering decision, and resulting limitation using the artifact `justification`.
+Write one concise bullet per unmet `desired_outcome` addressed by **core changes**.
 
-**Structure:** [State the constraint]. [State the engineering decision and its effect on the desired outcome].
+**Structure:** [Limiting constraint] limits [capability] to [actual scope]. Extending [capability] requires modifying [component or interface].
+
+Derive the constraint from `constraints` and `engineering_justification`, the actual scope from `method.description_of_change`, and the required modification from `rejected_alternatives.reason_for_rejection`.
+
+Use the fewest words necessary in each sentence. Retain the verified scope's operational noun and simplify its modifiers. Use the shortest unambiguous capability and component names; repeat the capability exactly and refer to the component concisely in the second sentence. Prefer approximately 20 words total when the two facts are simple.
+
+When the constraint is unknown, state the verified limitation and its most material direct operational consequence.
 
 ### 7. Review and Refine PR
 
