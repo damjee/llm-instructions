@@ -51,11 +51,11 @@ Perform Change Impact Analysis (CIA) one change at a time. Trace direct and indi
 
 ### 6. Write PR
 
-Follow repository PR requirements or [PR_TEMPLATE.md](./PR_TEMPLATE.md) if no requirements exist. Synthesize the *Description of Change*, *Motivation for Change*, and *Limitations* from the filled PR Analysis Artifact. Derive the summary and title from the *Description of Change* and *Motivation for Change*. Populate metadata from the artifact and repository requirements.
+Follow repository PR requirements or [PR_TEMPLATE.md](./PR_TEMPLATE.md) if no requirements exist. Prefer imperative mood. Synthesize the *Description of Change*, *Motivation for Change*, and *Limitations* from the filled PR Analysis Artifact. Derive the summary and title from the *Description of Change* and *Motivation for Change*. Populate metadata from the artifact and repository requirements.
 
 #### Description of Change
 
-Prefer past tense and direct import of each change's `description_of_change` as a bulleted list in order of core > incidental > supporting.
+Prefer direct import of each change's `description_of_change` as a bulleted list in order of core > incidental > supporting.
 
 #### Motivation for Change
 
