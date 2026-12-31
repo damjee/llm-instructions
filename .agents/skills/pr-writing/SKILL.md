@@ -49,11 +49,9 @@ Analyze one change at a time.
 2. For each constraint, populate `constraint`, `tradeoffs`, and `rejected_alternatives`.
 3. Derive `delta_outcome_vs_desired_outcome` by comparing the actual outcome in `method.description_of_change` with `desired_outcome` and identifying the shortfall attributable to the constraint.
 4. Populate `classification` using [Constraint Types](./CONSTRAINT_TYPES.yaml).
-5. For each unmet `desired_outcome`, populate `limitation` using the artifact's structure and corresponding constraint classification's word banks.
+5. For each unmet `desired_outcome`, populate `limitation` using the artifact's structure and corresponding constraint classification's word banks. Leave `limitation` unpopulated when information required by the structure is unknown and prompt the user for more information.
 
 Use the fewest words necessary in each limitation sentence. Retain the verified scope's operational noun and simplify its modifiers. Use the shortest unambiguous capability and component names. Prefer approximately 20 words total when the two facts are simple.
-
-When the constraint is unknown, leave `constraint` and `classification` unpopulated and state the verified limitation and its most material direct operational consequence.
 
 ### 5. Analyze Impact
 
