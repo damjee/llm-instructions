@@ -1,32 +1,32 @@
 constraint_types:
   - classification: "Compatibility"
     description: "Preserve existing contracts, behavior and interoperability."
-    sentence_structure: "[Existing contract] limits [capability]. Extending [capability] requires changing [contract]."
+    structure: "[constraint] limits [desired_outcome] to [delta_outcome_vs_desired_outcome]. Extending [desired_outcome] requires [rejected_alternatives.reason_for_rejection]."
 
   - classification: "Performance"
     description: "Maintain acceptable latency, throughput and scalability."
-    sentence_structure: "Maintaining [performance requirement] limits [capability]. Extending [capability] incurs [performance tradeoff]."
+    structure: "Maintaining [constraint] limits [desired_outcome] to [delta_outcome_vs_desired_outcome]. Extending [desired_outcome] incurs [rejected_alternatives.reason_for_rejection]."
 
   - classification: "Policy"
     description: "Adhere to standards, conventions, regulations and requirements."
-    sentence_structure: "[Policy] requires [restriction]. Consequently, [capability] is limited to [scope]."
+    structure: "[constraint] limits [desired_outcome] to [delta_outcome_vs_desired_outcome]. Extending [desired_outcome] requires [rejected_alternatives.reason_for_rejection]."
 
   - classification: "Reliability"
     description: "Preserve correctness, consistency and availability."
-    sentence_structure: "Preserving [reliability guarantee] limits [capability]. [Alternative] would compromise [guarantee]."
+    structure: "Preserving [constraint] limits [desired_outcome] to [delta_outcome_vs_desired_outcome]. Extending [desired_outcome] risks [rejected_alternatives.reason_for_rejection]."
 
   - classification: "Security"
     description: "Protect confidentiality, integrity and access."
-    sentence_structure: "Preserving [security guarantee] limits [capability]. [Alternative] would introduce [security risk]."
+    structure: "Preserving [constraint] limits [desired_outcome] to [delta_outcome_vs_desired_outcome]. Extending [desired_outcome] exposes [rejected_alternatives.reason_for_rejection]."
 
   - classification: "Maintainability"
     description: "Manage complexity, coupling and technical debt."
-    sentence_structure: "Avoiding [complexity or technical debt] limits [capability]. Extending [capability] requires [additional complexity]."
+    structure: "Preserving [constraint] limits [desired_outcome] to [delta_outcome_vs_desired_outcome]. Extending [desired_outcome] introduces [rejected_alternatives.reason_for_rejection]."
 
   - classification: "Resource"
     description: "Constraints imposed by verified limits in available resources, such as memory, storage, compute capacity or execution time."
-    sentence_structure: "Available [resource] limits [capability]. Extending [capability] requires [additional resources]."
+    structure: "Available [constraint] limits [desired_outcome] to [delta_outcome_vs_desired_outcome]. Extending [desired_outcome] requires [rejected_alternatives.reason_for_rejection]."
 
   - classification: "Feasibility"
     description: "Respect inherent technical limitations and available capabilities."
-    sentence_structure: "[Technical limitation] restricts [capability]. Extending [capability] requires [missing technical capability]."
+    structure: "[constraint] limits [desired_outcome] to [delta_outcome_vs_desired_outcome]. Extending [desired_outcome] requires [rejected_alternatives.reason_for_rejection]."
