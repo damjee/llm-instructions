@@ -24,6 +24,12 @@ Title: <Title>
 
 <List of supporting changes>
 
+## Impact # Omit section if no impact
+
+<Impact> # Major | Minor
+
+<Summary of Impact> # Omit unless Major
+
 ## Limitations
 
 <List of limitations>
