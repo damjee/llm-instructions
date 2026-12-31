@@ -40,7 +40,9 @@ changes:
             - alternative: null # Concisely describe the alternative engineering solution.
               reason_for_rejection: null # State the decisive reason the alternative was rejected by naming the engineering action it would require and why it conflicts with this constraint. Express the action at the component or interface level.
           delta_outcome_vs_desired_outcome: null # Concisely describe the difference between the actual outcome and desired_outcome attributable to this constraint.
-          limitation: null # Compose the limitation using the corresponding classification's structure in CONSTRAINT_TYPES.yaml, grounded in constraint, desired_outcome, tradeoffs, rejected_alternatives, and delta_outcome_vs_desired_outcome.
+          limitation: null # Use the corresponding classification's word_banks from CONSTRAINT_TYPES.yaml.
+          # Structure: [Position A] [constraint] limits [desired_outcome] to [delta_outcome_vs_desired_outcome]. Extending [desired_outcome] [Position B] [rejected_alternatives.reason_for_rejection].
+          # Position A can be omitted.
 
     impact: # Use CIA to measure the extent of this change.
       direct_dependents_affected: null #count
