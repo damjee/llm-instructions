@@ -1,0 +1,32 @@
+constraint_types:
+  - classification: "Compatibility"
+    description: "Preserve existing contracts, behavior and interoperability."
+    sentence_structure: "[Existing contract] limits [capability]. Extending [capability] requires changing [contract]."
+
+  - classification: "Performance"
+    description: "Maintain acceptable latency, throughput and scalability."
+    sentence_structure: "Maintaining [performance requirement] limits [capability]. Extending [capability] incurs [performance tradeoff]."
+
+  - classification: "Policy"
+    description: "Adhere to standards, conventions, regulations and requirements."
+    sentence_structure: "[Policy] requires [restriction]. Consequently, [capability] is limited to [scope]."
+
+  - classification: "Reliability"
+    description: "Preserve correctness, consistency and availability."
+    sentence_structure: "Preserving [reliability guarantee] limits [capability]. [Alternative] would compromise [guarantee]."
+
+  - classification: "Security"
+    description: "Protect confidentiality, integrity and access."
+    sentence_structure: "Preserving [security guarantee] limits [capability]. [Alternative] would introduce [security risk]."
+
+  - classification: "Maintainability"
+    description: "Manage complexity, coupling and technical debt."
+    sentence_structure: "Avoiding [complexity or technical debt] limits [capability]. Extending [capability] requires [additional complexity]."
+
+  - classification: "Resource"
+    description: "Constraints imposed by verified limits in available resources, such as memory, storage, compute capacity or execution time."
+    sentence_structure: "Available [resource] limits [capability]. Extending [capability] requires [additional resources]."
+
+  - classification: "Feasibility"
+    description: "Respect inherent technical limitations and available capabilities."
+    sentence_structure: "[Technical limitation] restricts [capability]. Extending [capability] requires [missing technical capability]."
