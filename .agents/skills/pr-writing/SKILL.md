@@ -49,7 +49,7 @@ Analyze one change at a time.
 2. For each constraint, populate `constraint`, `tradeoffs`, and `rejected_alternatives`.
 3. Derive `delta_outcome_vs_desired_outcome` by comparing the actual outcome in `method.description_of_change` with `desired_outcome` and identifying the shortfall attributable to the constraint.
 4. Populate `classification` using [Constraint Types](./CONSTRAINT_TYPES.yaml).
-5. For each unmet `desired_outcome`, compose `limitation` from `constraint`, `tradeoffs`, `rejected_alternatives`, and `delta_outcome_vs_desired_outcome` using the corresponding constraint type's sentence structure.
+5. For each unmet `desired_outcome`, compose `limitation` from `constraint`, `desired_outcome`, `tradeoffs`, `rejected_alternatives`, and `delta_outcome_vs_desired_outcome` using the corresponding constraint type's `structure`.
 
 Use the fewest words necessary in each limitation sentence. Retain the verified scope's operational noun and simplify its modifiers. Use the shortest unambiguous capability and component names. Prefer approximately 20 words total when the two facts are simple.
 
