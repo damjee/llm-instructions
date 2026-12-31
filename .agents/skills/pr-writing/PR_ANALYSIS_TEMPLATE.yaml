@@ -32,12 +32,14 @@ changes:
       classification: null # core | supporting | incidental
 
     justification:
-      constraints: [] # Identify verified requirements or conditions that restrict available solutions.
-      tradeoffs: [] # Describe what the chosen solution gains or preserves and what it sacrifices in exchange.
-      rejected_alternatives:
-        - alternative: null # Concisely describe the alternative engineering solution.
-          reason_for_rejection: null # State the decisive reason the alternative was rejected by naming the engineering action it would require and the constraint that prohibits that action. Express the action at the component or interface level.
-      engineering_justification: null # Concisely assess WHY the chosen engineering decision was selected given the constraints, tradeoffs, and rejected alternatives. State only the decision and its rationale in one concise sentence. Structure: [State the engineering decision] to [State why it was selected]. Leave null when the rationale cannot be established from verified information.
+      constraints:
+        - constraint: null # Identify a verified requirement or condition that restricts available solutions. List each constraint individually.
+          classification: null # Classify the constraint using CONSTRAINT_TYPES.yaml.
+          tradeoffs: [] # Describe what the chosen solution gains or preserves and what it sacrifices in exchange under this constraint.
+          rejected_alternatives:
+            - alternative: null # Concisely describe the alternative engineering solution.
+              reason_for_rejection: null # State the decisive reason the alternative was rejected by naming the engineering action it would require and why it conflicts with this constraint. Express the action at the component or interface level.
+          engineering_justification: null # Concisely assess WHY the chosen engineering decision was selected given this constraint, its tradeoffs, and rejected alternatives. State only the decision and its rationale in one concise sentence. Structure: [State the engineering decision] to [State why it was selected]. Leave null when the rationale cannot be established from verified information.
 
     impact: # Use CIA to measure the extent of this change.
       direct_dependents_affected: null #count
