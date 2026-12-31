@@ -46,8 +46,14 @@ Using the diff, describe each distinct code change in `changes[].change` using t
 Analyze one change at a time.
 
 1. Populate `method`. Use Core Change Identification (CCI) to classify the change relative to motivation.
-2. Populate `constraints`, `tradeoffs`, and `rejected_alternatives`.
-3. Derive **WHY** the engineering decision was made from `constraints`, `tradeoffs`, and `rejected_alternatives` and populate `engineering_justification`.
+2. For each constraint, populate `constraint`, `tradeoffs`, and `rejected_alternatives`.
+3. Derive `delta_outcome_vs_desired_outcome` by comparing the actual outcome in `method.description_of_change` with `desired_outcome` and identifying the shortfall attributable to the constraint.
+4. Populate `classification` using [Constraint Types](./CONSTRAINT_TYPES.yaml).
+5. For each unmet `desired_outcome`, compose `limitation` from `constraint`, `tradeoffs`, `rejected_alternatives`, and `delta_outcome_vs_desired_outcome` using the corresponding constraint type's sentence structure.
+
+Use the fewest words necessary in each limitation sentence. Retain the verified scope's operational noun and simplify its modifiers. Use the shortest unambiguous capability and component names. Prefer approximately 20 words total when the two facts are simple.
+
+When the constraint is unknown, leave `constraint` and `classification` unpopulated and state the verified limitation and its most material direct operational consequence.
 
 ### 5. Analyze Impact
 
@@ -55,7 +61,7 @@ Perform Change Impact Analysis (CIA) one change at a time. Trace direct and indi
 
 ### 6. Write PR
 
-Follow repository PR requirements or [PR_TEMPLATE.md](./PR_TEMPLATE.md) if no requirements exist. Prefer imperative mood. Synthesize the *Description of Change*, *Motivation for Change*, and *Limitations* from the filled PR Analysis Artifact. Derive the summary and title from the *Description of Change* and *Motivation for Change*. Populate metadata from the artifact and repository requirements.
+Follow repository PR requirements or [PR_TEMPLATE.md](./PR_TEMPLATE.md) if no requirements exist. Prefer imperative mood. Write the *Description of Change*, *Motivation for Change*, and *Limitations* from the filled PR Analysis Artifact. Derive the summary and title from the *Description of Change* and *Motivation for Change*. Populate metadata from the artifact and repository requirements.
 
 #### Description of Change
 
@@ -67,15 +73,7 @@ Write one bullet point per desired outcome addressed by **core changes**. Compos
 
 #### Limitations
 
-Write one concise bullet per unmet `desired_outcome` addressed by **core changes**.
-
-**Structure:** [Limiting constraint] limits [capability] to [actual scope]. Extending [capability] requires modifying [component or interface].
-
-Derive the constraint from `constraints` and `engineering_justification`, the actual scope from `method.description_of_change`, and the required modification from `rejected_alternatives.reason_for_rejection`.
-
-Use the fewest words necessary in each sentence. Retain the verified scope's operational noun and simplify its modifiers. Use the shortest unambiguous capability and component names; repeat the capability exactly and refer to the component concisely in the second sentence. Prefer approximately 20 words total when the two facts are simple.
-
-When the constraint is unknown, state the verified limitation and its most material direct operational consequence.
+Directly import populated `limitation` statements for unmet `desired_outcome` addressed by **core changes** as a bulleted list.
 
 ### 7. Review and Refine PR
 
