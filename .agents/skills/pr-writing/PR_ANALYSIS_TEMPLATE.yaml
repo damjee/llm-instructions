@@ -1,4 +1,5 @@
 # Use null when a measurement is unknown; use zero for verified absence.
+# Use concise sentences. Use purpose selected high impact words to reduce sentence length while maintaining understanding.
 
 motivation:
   - problem: null # Describe the problem or requirement this PR addresses. List each problem individually. Multiple problems require multiple problem blocks.
