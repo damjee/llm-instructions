@@ -48,3 +48,4 @@ changes:
       direct_dependents_affected: null #count
       indirect_dependents_affected: null #count
       downstream_modules_affected: null #count
+      severity: null # None: 0–1 | Minor: 2–20 | Major: 21+
