@@ -1,32 +1,84 @@
 constraint_types:
   - classification: "Compatibility"
     description: "Preserve existing contracts, behavior and interoperability."
-    structure: "[constraint] limits [desired_outcome] to [delta_outcome_vs_desired_outcome]. Extending [desired_outcome] requires [rejected_alternatives.reason_for_rejection]."
+    word_banks:
+      position_a:
+        - "Preserving"
+        - "Retaining"
+      position_b:
+        - "requires"
+        - "breaks"
 
   - classification: "Performance"
     description: "Maintain acceptable latency, throughput and scalability."
-    structure: "Maintaining [constraint] limits [desired_outcome] to [delta_outcome_vs_desired_outcome]. Extending [desired_outcome] incurs [rejected_alternatives.reason_for_rejection]."
+    word_banks:
+      position_a:
+        - "Maintaining"
+        - "Meeting"
+      position_b:
+        - "incurs"
+        - "exceeds"
+        - "degrades"
 
   - classification: "Policy"
     description: "Adhere to standards, conventions, regulations and requirements."
-    structure: "[constraint] limits [desired_outcome] to [delta_outcome_vs_desired_outcome]. Extending [desired_outcome] requires [rejected_alternatives.reason_for_rejection]."
+    word_banks:
+      position_a:
+        - "Adhering to"
+        - "Complying with"
+      position_b:
+        - "requires"
+        - "violates"
 
   - classification: "Reliability"
     description: "Preserve correctness, consistency and availability."
-    structure: "Preserving [constraint] limits [desired_outcome] to [delta_outcome_vs_desired_outcome]. Extending [desired_outcome] risks [rejected_alternatives.reason_for_rejection]."
+    word_banks:
+      position_a:
+        - "Preserving"
+        - "Ensuring"
+      position_b:
+        - "risks"
+        - "compromises"
 
   - classification: "Security"
     description: "Protect confidentiality, integrity and access."
-    structure: "Preserving [constraint] limits [desired_outcome] to [delta_outcome_vs_desired_outcome]. Extending [desired_outcome] exposes [rejected_alternatives.reason_for_rejection]."
+    word_banks:
+      position_a:
+        - "Preserving"
+        - "Enforcing"
+      position_b:
+        - "exposes"
+        - "compromises"
+        - "risks"
 
   - classification: "Maintainability"
     description: "Manage complexity, coupling and technical debt."
-    structure: "Preserving [constraint] limits [desired_outcome] to [delta_outcome_vs_desired_outcome]. Extending [desired_outcome] introduces [rejected_alternatives.reason_for_rejection]."
+    word_banks:
+      position_a:
+        - "Preserving"
+        - "Maintaining"
+        - "Avoiding"
+      position_b:
+        - "introduces"
+        - "increases"
+        - "requires"
 
   - classification: "Resource"
     description: "Constraints imposed by verified limits in available resources, such as memory, storage, compute capacity or execution time."
-    structure: "Available [constraint] limits [desired_outcome] to [delta_outcome_vs_desired_outcome]. Extending [desired_outcome] requires [rejected_alternatives.reason_for_rejection]."
+    word_banks:
+      position_a:
+        - "Available"
+        - "Operating within"
+      position_b:
+        - "requires"
+        - "exceeds"
 
   - classification: "Feasibility"
     description: "Respect inherent technical limitations and available capabilities."
-    structure: "[constraint] limits [desired_outcome] to [delta_outcome_vs_desired_outcome]. Extending [desired_outcome] requires [rejected_alternatives.reason_for_rejection]."
+    word_banks:
+      position_a:
+        - "Relying on"
+        - "Working within"
+      position_b:
+        - "requires"
+        - "depends on"
