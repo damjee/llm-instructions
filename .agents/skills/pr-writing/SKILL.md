@@ -55,11 +55,12 @@ Use the fewest words necessary in each limitation sentence. Retain the verified 
 
 ### 5. Analyze Impact
 
-Perform Change Impact Analysis (CIA) one change at a time. Trace direct and indirect dependents and populate `impact` from confirmed downstream effects before proceeding to the next change.
+1. Perform Change Impact Analysis (CIA) one change at a time. Trace direct and indirect dependents and populate `impact` from confirmed downstream effects.
+2. Classify `severity` using the artifact thresholds.
 
 ### 6. Write PR
 
-Follow repository PR requirements or [PR_TEMPLATE.md](./PR_TEMPLATE.md) if no requirements exist. Prefer imperative mood. Write the *Description of Change*, *Motivation for Change*, and *Limitations* from the filled PR Analysis Artifact. Derive the summary and title from the *Description of Change* and *Motivation for Change*. Populate metadata from the artifact and repository requirements.
+Follow repository PR requirements or [PR_TEMPLATE.md](./PR_TEMPLATE.md) if no requirements exist. Prefer imperative mood. Write the *Description of Change*, *Motivation for Change*, *Impact*, and *Limitations* from the filled PR Analysis Artifact. Derive the summary and title from the *Description of Change* and *Motivation for Change*. Populate metadata from the artifact and repository requirements.
 
 #### Description of Change
 
@@ -68,6 +69,12 @@ Prefer direct import of each change's `description_of_change` as a bulleted list
 #### Motivation for Change
 
 Write one bullet point per desired outcome addressed by **core changes**. Compose the sentence from `why_this_matters` using the corresponding motivation tag's applicable verbs and sentence structure.
+
+#### Impact
+
+- `None`: Omit.
+- `Minor`: Minor — [downstream_modules_affected] downstream modules affected.
+- `Major`: Major — [downstream_modules_affected] downstream modules affected. Perform [Change Impact Analysis](../change-impact-analysis/SKILL.md) and place a summary of the findings here.
 
 #### Limitations
 
