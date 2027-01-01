@@ -78,7 +78,7 @@ Write one bullet point per desired outcome addressed by **core changes**. Compos
 
 #### Limitations
 
-Directly import populated `limitation` statements for unmet `desired_outcome` addressed by **core changes** as a bulleted list.
+Prefee direct import populated `limitation` statements for unmet `desired_outcome` addressed by **core changes** as a bulleted list.
 
 ### 7. Review and Refine PR
 
