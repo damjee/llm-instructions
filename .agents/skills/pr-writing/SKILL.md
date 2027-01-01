@@ -73,7 +73,7 @@ Write one bullet point per desired outcome addressed by **core changes**. Compos
 #### Impact
 
 - `None`: Omit.
-- `Minor`: Minor — [downstream_modules_affected] downstream modules affected.
+- `Minor`: Minor
 - `Major`: Major — [downstream_modules_affected] downstream modules affected. Perform [Change Impact Analysis](../change-impact-analysis/SKILL.md) and place a summary of the findings here.
 
 #### Limitations
